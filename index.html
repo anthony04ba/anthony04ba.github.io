@@ -74,7 +74,7 @@
   .entry-content li { margin-bottom: .3em; }
   .entry-content figure { margin: 0 0 1.6em; }
   .entry-content img { display: block; width: 100%; height: auto; }
-  .entry-content iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; margin-bottom: 1.6em; }
+  .entry-content iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; }
   .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .entry-content figcaption { font-size: 18px; color: var(--gray); margin-top: 6px; line-height: 1.4; }
   .entry-content b.k { font-family: var(--sans); font-size: 17px; font-weight: 700; }
@@ -244,6 +244,11 @@
   function line(label, value) { return value ? '<p><b class="k">' + label + ':</b> ' + value + '</p>' : ''; }
   function detail(p, i) {
     var links = (p.links || []).map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + '</a>'; }).join(', ');
+    var vlist = (p.videos || []).concat(p.video ? [{ id: p.video, title: '' }] : []);
+    var videos = vlist.map(function (v) {
+      return '<figure><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '" title="' + esc(v.title || p.title + ' video') + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
+        (v.title ? '<figcaption>' + esc(v.title) + '</figcaption>' : '') + '</figure>';
+    }).join('');
     var gallery = (p.gallery || []).map(function (g) {
       return '<figure><button type="button" class="zoom" data-src="' + esc(g.src) + '" data-cap="' + esc(g.caption || '') + '"><img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title) + '" loading="lazy"></button>' +
         (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure>';
@@ -255,7 +260,7 @@
         (p.overview || [p.summary]).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
         line('Languages', esc((p.languages || []).join(', '))) + line('Tools', esc((p.stack || []).join(', '))) + line('Role', esc(p.role || '')) + line('Links', links) +
         ((p.highlights || []).length ? '<p>Highlights</p><ul>' + p.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
-        (p.video ? '<p>Demo</p><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.video) + '" title="' + esc(p.title) + ' demo" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>' : '') +
+        (videos ? '<div class="vids"><p>Videos</p>' + videos + '</div>' : '') +
         (gallery ? '<div class="media"><p>Images</p>' + gallery + '</div>' : '') +
         '<nav class="post-nav" aria-label="More projects">' +
           (prev ? '<a href="#/p/' + prev.slug + '"><small>Previous project</small><strong>' + esc(prev.title) + '</strong></a>' : '') +

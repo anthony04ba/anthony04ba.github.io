@@ -16,7 +16,7 @@
     stack      tools, libraries, hardware (row hidden when empty)
     role       what you did (row hidden when empty)
     links      [{ label, url }]
-    video      YouTube video id for a demo, e.g. "dQw4w9WgXcQ" (hidden when empty)
+    videos     [{ id, title }]  YouTube ids with a caption shown under each video (section hidden when empty)
     cover      card and page image, 16:10 works best
     gallery    [{ src, caption }]  images missing from the repo are skipped
 
@@ -46,7 +46,11 @@ window.PROJECTS = [
     stack: ["YOLO", "NVIDIA Jetson Orin Nano", "PX4", "FLIR Lepton thermal camera", "OpenCV"],
     role: "",
     links: [],
-    video: "",
+    videos: [
+      { id: "W9c_pMBvv7Q", title: "" },
+      { id: "0H3QBwxT_hM", title: "" },
+      { id: "y-OodAR_TDw", title: "" },
+    ],
     cover: "images/scouthawk/cover.jpg",
     gallery: [
       { src: "images/scouthawk/1.jpg", caption: "" },
@@ -75,7 +79,7 @@ window.PROJECTS = [
     stack: ["ESP32", "ESP32-CAM", "FlySky RC", "SolidWorks", "3D printing"],
     role: "Electronics and firmware",
     links: [{ label: "Award credential", url: "https://credentials.asme.org/2fa573b9-3e71-4e05-b8ed-1bad8bd9b057" }],
-    video: "",
+    videos: [],
     cover: "images/mechabob/cover.jpg",
     gallery: [
       { src: "images/mechabob/1.jpg", caption: "" },
@@ -104,7 +108,7 @@ window.PROJECTS = [
     stack: ["ORB features", "PnP + RANSAC", "3D LiDAR", "IMU", "GNSS"],
     role: "",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/visual-lidar-imu-odometry/cover.jpg",
     gallery: [
       { src: "images/visual-lidar-imu-odometry/1.jpg", caption: "" },
@@ -133,7 +137,7 @@ window.PROJECTS = [
     stack: ["ROS 2", "Nav2", "SLAM Toolbox", "Gazebo", "TurtleBot3"],
     role: "",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/maze-solving-robot/cover.jpg",
     gallery: [
       { src: "images/maze-solving-robot/1.jpg", caption: "" },
@@ -162,7 +166,7 @@ window.PROJECTS = [
     stack: ["Denavit–Hartenberg model", "Inverse kinematics", "Trajectory planning"],
     role: "",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/manipulator-pick-and-place/cover.jpg",
     gallery: [
       { src: "images/manipulator-pick-and-place/1.jpg", caption: "" },
@@ -190,7 +194,7 @@ window.PROJECTS = [
     stack: ["YOLO", "ByteTrack", "BoT-SORT"],
     role: "",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/uav-follow-me/cover.jpg",
     gallery: [
       { src: "images/uav-follow-me/1.jpg", caption: "" },
@@ -219,7 +223,7 @@ window.PROJECTS = [
     stack: ["PCL", "INS", "DBSCAN"],
     role: "",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/lidar-point-clouds/cover.jpg",
     gallery: [
       { src: "images/lidar-point-clouds/1.jpg", caption: "" },
@@ -242,7 +246,7 @@ window.PROJECTS = [
     stack: ["Synopsys VCS"],
     role: "",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/risc-processor/cover.jpg",
     gallery: [
       { src: "images/risc-processor/1.jpg", caption: "" },
@@ -265,7 +269,7 @@ window.PROJECTS = [
     stack: ["PyTorch", "3D reconstruction"],
     role: "Solo project",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/nerf-from-scratch/cover.jpg",
     gallery: [
       { src: "images/nerf-from-scratch/1.jpg", caption: "" },
@@ -288,7 +292,7 @@ window.PROJECTS = [
     stack: ["SolidWorks"],
     role: "Solo project",
     links: [],
-    video: "",
+    videos: [],
     cover: "images/prosthetic-hand/cover.jpg",
     gallery: [
       { src: "images/prosthetic-hand/1.jpg", caption: "" },
