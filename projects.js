@@ -368,7 +368,8 @@ window.PROJECTS = [
     role: "",
     links: [],
     videos: [
-      { id: "qreo4T8nYI8", title: "Ground plane estimation with RANSAC (plane in green, max 1000 iterations, epsilon = 20 cm)" }
+      { id: "qreo4T8nYI8", title: "Ground plane estimation with RANSAC (plane in green, max 1000 iterations, epsilon = 20 cm)" },
+      { id: "PDVK9z9T2PA", title: "RANSAC inliers and outliers (blue: points outside the initial bounding box, not used in RANSAC; red: RANSAC outliers; green: RANSAC inliers)" }
     ],
     cover: "images/lidar-deskewing-calibration/cover.jpg",
     gallery: [
