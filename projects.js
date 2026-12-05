@@ -401,28 +401,6 @@ window.PROJECTS = [
   },
 
   {
-    slug: "alu-8bit",
-    group: "engineering",
-    title: "8-bit ALU design in VHDL",
-    meta: "",
-    summary: "An 8-bit arithmetic logic unit (ALU) designed in VHDL.",
-    overview: [
-      "I designed an 8-bit ALU in VHDL."
-    ],
-    highlights: [],
-    languages: ["VHDL"],
-    stack: [],
-    role: "",
-    links: [],
-    videos: [],
-    cover: "images/alu-8bit/cover.jpg",
-    gallery: [
-      { src: "images/alu-8bit/1.jpg", caption: "" },
-      { src: "images/alu-8bit/2.jpg", caption: "" }
-    ]
-  },
-
-  {
     slug: "nerf-house-reconstruction",
     group: "robotics",
     title: "3D reconstruction of my house using NeRF",
