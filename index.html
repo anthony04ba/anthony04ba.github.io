@@ -61,12 +61,11 @@
   .pool-title { font-family: var(--sans); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; margin: 56px 0 0; }
   .pool-title + .tiles { margin-top: 24px; }
   #projects h1.entry-title + .pool-title { margin-top: 36px; }
-  .tiles { column-count: 4; column-gap: 24px; margin-top: 44px; }
-  .tile { position: relative; display: block; margin: 0 0 24px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #2c3440; color: #fff; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 44px; }
+  .tile { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #2c3440; color: #fff; }
   .tile:hover { text-decoration: none; color: #fff; }
-  .tile img { display: block; width: 100%; height: auto; }
-  .tile.no-cover { aspect-ratio: 4 / 3; }
-  .tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 12px 10px; text-align: center; font: 17px/1.25 var(--serif); background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.72)); }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 12px 10px; text-align: center; font: 17px/1.25 var(--serif); text-shadow: 0 1px 3px rgba(0,0,0,.6); background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.82)); }
   .tile:hover img { filter: brightness(1.08); }
   .tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
@@ -103,16 +102,16 @@
 
   footer { padding: 96px 0 40px; font: 15px var(--sans); color: var(--gray); }
 
-  @media (max-width: 1000px) { .tiles { column-count: 3; } .col { width: 100%; } }
+  @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(3, 1fr); } .col { width: 100%; } }
   @media (max-width: 680px) {
     body { font-size: 20px; }
-    .tiles { column-count: 2; column-gap: 16px; } .tile { margin-bottom: 16px; }
+    .tiles { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     h1.entry-title { font-size: 36px; } h2.entry-title { font-size: 32px; }
     nav.menu a, .menu-btn { font-size: 20px; } .branding { font-size: 22px; } .portrait { width: 80px; height: 80px; }
     main.wrap { padding-top: 64px; } section.part { padding-top: 64px; }
     .tile .cap { font-size: 15px; }
   }
-  @media (max-width: 440px) { .tiles { column-count: 1; } }
+  @media (max-width: 440px) { .tiles { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -236,7 +235,7 @@
   // Home tiles
   function tile(p) {
     return '<a class="tile' + (p.cover ? '' : ' no-cover') + '" id="card-' + p.slug + '" href="#/p/' + p.slug + '" title="' + esc(p.summary) + '">' +
-      (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : '') +
+      (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy"' + (p.coverPos ? ' style="object-position:' + esc(p.coverPos) + '"' : '') + '>' : '') +
       '<span class="cap">' + esc(p.title) + '</span></a>';
   }
   ['robotics', 'engineering'].forEach(function (g) {

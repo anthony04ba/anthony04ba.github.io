@@ -210,6 +210,7 @@ window.PROJECTS = [
     links: [],
     videos: [],
     cover: "images/trailer-truck-flow/cover.jpg",
+    coverPos: "50% 100%",
     gallery: [
       { src: "images/trailer-truck-flow/4.jpg", caption: "2D sketch of the truck in SolidWorks, 21.8 m long" },
       { src: "images/trailer-truck-flow/1.jpg", caption: "Potential flow streamlines around the truck (MATLAB)" },
@@ -341,6 +342,7 @@ window.PROJECTS = [
       { id: "oClZy3ONmBI", title: "State estimation" },
     ],
     cover: "images/uav-follow-me/cover.jpg",
+    coverPos: "25% 50%",
     gallery: [
       { src: "images/uav-follow-me/1.jpg", caption: "" },
       { src: "images/uav-follow-me/2.jpg", caption: "" },
@@ -471,6 +473,7 @@ window.PROJECTS = [
       { id: "Oz2JSulIKVw", title: "" },
     ],
     cover: "images/prosthetic-hand/cover.jpg",
+    coverPos: "50% 20%",
     gallery: [
       { src: "images/prosthetic-hand/1.jpg", caption: "" },
       { src: "images/prosthetic-hand/2.jpg", caption: "" },
