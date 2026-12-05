@@ -222,17 +222,44 @@ window.PROJECTS = [
   },
 
   {
-    slug: "lidar-point-clouds",
+    slug: "lidar-deskewing-calibration",
     group: "academic",
-    title: "LiDAR point cloud processing",
+    title: "Point cloud de-skewing and LiDAR ground calibration",
     meta: "",
-    summary: "De-skewing LiDAR scans with INS data, and classifying points as static or moving.",
+    summary: "Correcting scan distortion with INS motion compensation, and calibrating a LiDAR to the ground plane with RANSAC.",
     overview: [
-      "Two related problems on LiDAR data. The first is de-skewing: a LiDAR keeps moving while it scans, so each scan is distorted. I corrected this by compensating the motion in the INS frame.",
-      "The second is point motion classification. Using PCD scans and INS data, I classify each point as static or dynamic, with a DBSCAN clustering step. I switched from an adaptive threshold to a fixed displacement threshold, which performed very well. An instructor guided this part of the work."
+      "De-skewing: a LiDAR keeps moving while it scans, so each scan is distorted. I corrected this by applying motion compensation to the scans in the INS frame.",
+      "Ground calibration: I calibrated a LiDAR with respect to the ground plane, which I estimated using RANSAC."
     ],
     highlights: [
       "Motion compensation of LiDAR scans in the INS frame",
+      "Ground plane estimation with RANSAC",
+      "LiDAR calibrated with respect to the ground plane"
+    ],
+    languages: ["C++"],
+    stack: ["PCL", "INS", "RANSAC"],
+    role: "",
+    links: [],
+    videos: [],
+    cover: "images/lidar-deskewing-calibration/cover.jpg",
+    gallery: [
+      { src: "images/lidar-deskewing-calibration/1.jpg", caption: "" },
+      { src: "images/lidar-deskewing-calibration/2.jpg", caption: "" },
+      { src: "images/lidar-deskewing-calibration/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "lidar-point-motion-classification",
+    group: "academic",
+    title: "LiDAR point motion classification",
+    meta: "",
+    summary: "Classifying LiDAR points as static or dynamic on a moving vehicle, using INS data and DBSCAN clustering.",
+    overview: [
+      "I classified LiDAR point clouds into static and dynamic points on a moving vehicle dataset, using PCD scans and INS data, with a DBSCAN clustering step.",
+      "I switched from an adaptive threshold to a fixed displacement threshold, which performed very well. An instructor guided this part of the work."
+    ],
+    highlights: [
       "Static and dynamic point classification from PCD files and INS data",
       "DBSCAN clustering",
       "Fixed displacement threshold"
@@ -242,11 +269,11 @@ window.PROJECTS = [
     role: "",
     links: [],
     videos: [],
-    cover: "images/lidar-point-clouds/cover.jpg",
+    cover: "images/lidar-point-motion-classification/cover.jpg",
     gallery: [
-      { src: "images/lidar-point-clouds/1.jpg", caption: "" },
-      { src: "images/lidar-point-clouds/2.jpg", caption: "" },
-      { src: "images/lidar-point-clouds/3.jpg", caption: "" }
+      { src: "images/lidar-point-motion-classification/1.jpg", caption: "" },
+      { src: "images/lidar-point-motion-classification/2.jpg", caption: "" },
+      { src: "images/lidar-point-motion-classification/3.jpg", caption: "" }
     ]
   },
 
