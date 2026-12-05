@@ -194,7 +194,7 @@
     <section class="part" id="contact">
       <header class="entry-header"><h2 class="entry-title">Contact</h2></header>
       <div class="entry-content col">
-        <p>Email me at <a href="mailto:anthonyjbaroud@hotmail.com">anthonyjbaroud@hotmail.com</a>. I'm also on <a href="https://linkedin.com/in/anthonybaroud">LinkedIn</a>, <a href="https://github.com/anthony04ba">GitHub</a> and <a href="https://www.youtube.com/playlist?list=PLVeFUcAm8ZAs">YouTube</a>, and my <a href="cv.pdf">CV</a> has the full details.</p>
+        <p>Email me at <a href="mailto:anthonyjbaroud@hotmail.com">anthonyjbaroud@hotmail.com</a>. I'm also on <a href="https://linkedin.com/in/anthonybaroud">LinkedIn</a>, <a href="https://github.com/anthony04ba">GitHub</a> and <a href="https://www.youtube.com/playlist?list=PLVeFUcAm8ZAs">YouTube</a>, and my <a href="https://www.overleaf.com/project/6ab97734cb131a410bf75a56" target="_blank" rel="noopener">CV</a> has the full details.</p>
       </div>
     </section>
   </div>
@@ -225,7 +225,7 @@
   menu.innerHTML = P.slice(0, 4).map(function (p) { return '<li><a href="#/p/' + p.slug + '">' + esc(p.title.split(':')[0]) + '</a></li>'; }).join('') +
     '<li><button type="button" class="menu-btn" id="menu-btn" aria-label="More" aria-expanded="false" aria-controls="more"></button></li>';
   more.innerHTML = P.map(function (p) { return '<a href="#/p/' + p.slug + '">' + esc(p.title) + '</a>'; }).join('') +
-    '<hr><a href="#about">About</a><a href="#research">Research</a><a href="#internships">Internships</a><a href="#contact">Contact</a><a href="cv.pdf">CV</a>';
+    '<hr><a href="#about">About</a><a href="#research">Research</a><a href="#internships">Internships</a><a href="#contact">Contact</a><a href="https://www.overleaf.com/project/6ab97734cb131a410bf75a56" target="_blank" rel="noopener">CV</a>';
   var btn = document.getElementById('menu-btn');
   function toggle(open) { more.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
   btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(more.hidden); });
