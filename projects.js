@@ -178,7 +178,9 @@ window.PROJECTS = [
     stack: ["Robotics Toolbox for Python", "Denavit–Hartenberg model", "Inverse kinematics", "Trajectory planning"],
     role: "",
     links: [],
-    videos: [],
+    videos: [
+      { id: "NVeCFCItCz8", title: "Pick and place simulation" },
+    ],
     cover: "images/manipulator-pick-and-place/cover.jpg",
     gallery: [
       { src: "images/manipulator-pick-and-place/1.jpg", caption: "" },
