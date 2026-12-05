@@ -194,11 +194,11 @@ window.PROJECTS = [
     meta: "",
     summary: "Tracking a person from a drone camera and estimating how far away they are.",
     overview: [
-      "The perception side of a drone that follows a person. I benchmarked several YOLO backbones paired with ByteTrack and BoT-SORT trackers to see which combination follows a person most reliably.",
+      "The perception side of a drone that follows a person. I benchmarked several YOLO backbones paired with ByteTrack and BoT-SORT trackers to see which combination follows a person most reliably, under the constraints of deployment on an edge device.",
       "For each tracked person I estimated depth from eroded segmentation masks, then recovered their pose relative to the camera."
     ],
     highlights: [
-      "YOLO backbones benchmarked with ByteTrack and BoT-SORT",
+      "YOLO backbones benchmarked with ByteTrack and BoT-SORT, under edge-device deployment constraints",
       "Per-person depth from eroded segmentation masks",
       "Pose recovered relative to the camera"
     ],
