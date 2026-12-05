@@ -1,0 +1,300 @@
+/*
+  All project content lives here. index.html reads this list and builds
+  the teaser cards and the full project pages from it.
+
+  To add a project, copy one block, change the fields and add its images.
+
+  Fields (all optional except slug, group, title, summary):
+    slug       short id used in the page address, e.g. "scouthawk" -> #/p/scouthawk
+    group      "academic" or "personal"
+    title      project name
+    meta       one line of context: course, award, status
+    summary    the teaser shown on the card (one or two sentences)
+    overview   list of paragraphs for the project page
+    highlights list of short bullet points
+    languages  programming languages used (row hidden when empty)
+    stack      tools, libraries, hardware (row hidden when empty)
+    role       what you did (row hidden when empty)
+    links      [{ label, url }]
+    video      YouTube video id for a demo, e.g. "dQw4w9WgXcQ" (hidden when empty)
+    cover      card and page image, 16:10 works best
+    gallery    [{ src, caption }]  images missing from the repo are skipped
+
+  Images go in images/<slug>/ . cover.jpg is the cover; 1.jpg, 2.jpg, 3.jpg are the gallery.
+  A project without a cover shows as a text-only card.
+*/
+window.PROJECTS = [
+
+  {
+    slug: "scouthawk",
+    group: "academic",
+    title: "ScoutHawk: wildfire-detection UAV",
+    meta: "Final-year graduation project",
+    summary: "A drone that spots wildfires early and works out where the fire is on the map.",
+    overview: [
+      "ScoutHawk is an autonomous UAV built to catch wildfires early. A Jetson Orin Nano on board runs YOLO segmentation models that find fire and smoke in the live camera feed, and a PX4 flight controller flies the aircraft.",
+      "The drone carries an RGB camera and a FLIR Lepton thermal camera. I calibrated each camera, then calibrated them against each other, so a fire found in the RGB image can be checked against the thermal image.",
+      "Once a fire is detected in 2D, its position on the ground is worked out from the drone's GPS and a digital elevation model (DEM)."
+    ],
+    highlights: [
+      "Separate YOLO models trained for fire and for smoke",
+      "RGB–thermal calibration: intrinsics for each camera, then stereo extrinsics",
+      "Fire geolocation from 2D detections, GPS and a DEM",
+      "Jetson connected to the flight controller over UART, with a live view from a laptop over Wi-Fi"
+    ],
+    languages: [],
+    stack: ["YOLO", "NVIDIA Jetson Orin Nano", "PX4", "FLIR Lepton thermal camera", "OpenCV"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/scouthawk/cover.jpg",
+    gallery: [
+      { src: "images/scouthawk/1.jpg", caption: "" },
+      { src: "images/scouthawk/2.jpg", caption: "" },
+      { src: "images/scouthawk/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "mechabob",
+    group: "academic",
+    title: "MechaBoB: RC excavator robot",
+    meta: "1st place, ASME EFX",
+    summary: "A fully 3D-printed remote-controlled excavator, driven over a video feed. I built the electronics.",
+    overview: [
+      "MechaBoB is a 3D-printed remote-controlled excavator built for the ASME IAM3D (eFx) R.O.V.E.R. competition, where our team placed first. The operator drives it from a video feed with no direct view of the work area, and it has to gather sand, rocks and metals.",
+      "I worked with mechanical engineering students who designed the machine in SolidWorks. I was responsible for the circuit and all the electronics: choosing components, designing and soldering the circuit, and writing the firmware."
+    ],
+    highlights: [
+      "ESP32 firmware in C++ reading a FlySky RC receiver",
+      "ESP32-CAM video stream for FPV driving",
+      "Component selection, circuit design and soldering",
+      "First place at the competition"
+    ],
+    languages: ["C++"],
+    stack: ["ESP32", "ESP32-CAM", "FlySky RC", "SolidWorks", "3D printing"],
+    role: "Electronics and firmware",
+    links: [{ label: "Award credential", url: "https://credentials.asme.org/2fa573b9-3e71-4e05-b8ed-1bad8bd9b057" }],
+    video: "",
+    cover: "images/mechabob/cover.jpg",
+    gallery: [
+      { src: "images/mechabob/1.jpg", caption: "" },
+      { src: "images/mechabob/2.jpg", caption: "" },
+      { src: "images/mechabob/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "visual-lidar-imu-odometry",
+    group: "academic",
+    title: "Visual–LiDAR–IMU odometry",
+    meta: "MEN540 final project",
+    summary: "Monocular ORB visual odometry, with metric scale from LiDAR and heading from the IMU, checked against GNSS.",
+    overview: [
+      "A single camera can estimate how it moves but not how big the world is. This project fixes that by fusing three sensors: ORB-feature visual odometry from a monocular camera, a 3D LiDAR that supplies metric scale, and an IMU that supplies yaw.",
+      "The result is a 6-DoF trajectory, which I validated against GNSS ground truth using absolute trajectory error (ATE)."
+    ],
+    highlights: [
+      "Monocular ORB visual odometry with PnP + RANSAC pose estimation",
+      "LiDAR-corrected metric scale",
+      "IMU yaw fusion",
+      "Evaluated against GNSS with ATE"
+    ],
+    languages: [],
+    stack: ["ORB features", "PnP + RANSAC", "3D LiDAR", "IMU", "GNSS"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/visual-lidar-imu-odometry/cover.jpg",
+    gallery: [
+      { src: "images/visual-lidar-imu-odometry/1.jpg", caption: "" },
+      { src: "images/visual-lidar-imu-odometry/2.jpg", caption: "" },
+      { src: "images/visual-lidar-imu-odometry/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "maze-solving-robot",
+    group: "academic",
+    title: "LiDAR maze-solving robot",
+    meta: "MEN401 final project",
+    summary: "A TurtleBot3 that maps a Gazebo maze and solves it with its own A* planner.",
+    overview: [
+      "A TurtleBot3 in a custom Gazebo maze. The robot first maps the maze with ROS 2 SLAM Toolbox, then plans a route through it and follows that route.",
+      "The planner is a custom A* node I wrote, and the robot follows the path with a proportional controller. I tuned the Nav2 costmaps so the robot keeps a safe distance from walls."
+    ],
+    highlights: [
+      "Mapping with ROS 2 SLAM Toolbox",
+      "Tuned Nav2 costmaps",
+      "Custom A* planner node",
+      "Proportional path-tracking controller"
+    ],
+    languages: [],
+    stack: ["ROS 2", "Nav2", "SLAM Toolbox", "Gazebo", "TurtleBot3"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/maze-solving-robot/cover.jpg",
+    gallery: [
+      { src: "images/maze-solving-robot/1.jpg", caption: "" },
+      { src: "images/maze-solving-robot/2.jpg", caption: "" },
+      { src: "images/maze-solving-robot/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "manipulator-pick-and-place",
+    group: "academic",
+    title: "5-DOF manipulator pick-and-place",
+    meta: "MEN540 milestone project",
+    summary: "Inverse kinematics and smooth trajectories for a 5-DOF arm that sorts colored boxes.",
+    overview: [
+      "I modeled a 5-DOF spherical manipulator with Denavit–Hartenberg parameters and derived its inverse kinematics in closed form, all in Python.",
+      "Motion between poses uses quintic trajectories, and the planner steers around singularities. In simulation, the arm sorts seven colored boxes."
+    ],
+    highlights: [
+      "DH-based model of a 5-DOF spherical manipulator",
+      "Closed-form inverse kinematics",
+      "Quintic trajectories with singularity avoidance",
+      "Simulated sorting of seven colored boxes"
+    ],
+    languages: ["Python"],
+    stack: ["Denavit–Hartenberg model", "Inverse kinematics", "Trajectory planning"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/manipulator-pick-and-place/cover.jpg",
+    gallery: [
+      { src: "images/manipulator-pick-and-place/1.jpg", caption: "" },
+      { src: "images/manipulator-pick-and-place/2.jpg", caption: "" },
+      { src: "images/manipulator-pick-and-place/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "uav-follow-me",
+    group: "academic",
+    title: "UAV follow-me perception",
+    meta: "",
+    summary: "Tracking a person from a drone camera and estimating how far away they are.",
+    overview: [
+      "The perception side of a drone that follows a person. I benchmarked several YOLO backbones paired with ByteTrack and BoT-SORT trackers to see which combination follows a person most reliably.",
+      "For each tracked person I estimated depth from eroded segmentation masks, then recovered their pose relative to the camera."
+    ],
+    highlights: [
+      "YOLO backbones benchmarked with ByteTrack and BoT-SORT",
+      "Per-person depth from eroded segmentation masks",
+      "Pose recovered relative to the camera"
+    ],
+    languages: [],
+    stack: ["YOLO", "ByteTrack", "BoT-SORT"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/uav-follow-me/cover.jpg",
+    gallery: [
+      { src: "images/uav-follow-me/1.jpg", caption: "" },
+      { src: "images/uav-follow-me/2.jpg", caption: "" },
+      { src: "images/uav-follow-me/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "lidar-point-clouds",
+    group: "academic",
+    title: "LiDAR point cloud processing",
+    meta: "",
+    summary: "De-skewing LiDAR scans with INS data, and classifying points as static or moving.",
+    overview: [
+      "Two related problems on LiDAR data. The first is de-skewing: a LiDAR keeps moving while it scans, so each scan is distorted. I corrected this by compensating the motion in the INS frame.",
+      "The second is point motion classification. Using PCD scans and INS data, I classify each point as static or dynamic, with a DBSCAN clustering step. I switched from an adaptive threshold to a fixed displacement threshold, which performed very well. An instructor guided this part of the work."
+    ],
+    highlights: [
+      "Motion compensation of LiDAR scans in the INS frame",
+      "Static and dynamic point classification from PCD files and INS data",
+      "DBSCAN clustering",
+      "Fixed displacement threshold"
+    ],
+    languages: ["C++"],
+    stack: ["PCL", "INS", "DBSCAN"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/lidar-point-clouds/cover.jpg",
+    gallery: [
+      { src: "images/lidar-point-clouds/1.jpg", caption: "" },
+      { src: "images/lidar-point-clouds/2.jpg", caption: "" },
+      { src: "images/lidar-point-clouds/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "risc-processor",
+    group: "academic",
+    title: "RISC processor in VHDL",
+    meta: "EEN424, Fall 2025",
+    summary: "A RISC processor designed in VHDL and verified with Synopsys VCS testbenches.",
+    overview: [
+      "The course project for EEN424: I designed and implemented a RISC processor in VHDL and verified it with testbenches in Synopsys VCS."
+    ],
+    highlights: [],
+    languages: ["VHDL"],
+    stack: ["Synopsys VCS"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/risc-processor/cover.jpg",
+    gallery: [
+      { src: "images/risc-processor/1.jpg", caption: "" },
+      { src: "images/risc-processor/2.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "nerf-from-scratch",
+    group: "personal",
+    title: "NeRF from scratch",
+    meta: "In progress",
+    summary: "A neural radiance field written from scratch in PyTorch and trained on scenes I captured with my own camera.",
+    overview: [
+      "A small neural radiance field (NeRF) that I'm writing from scratch in PyTorch. I'm training it on scenes I capture myself with a real camera.",
+      "I'm writing all of the code myself so that I understand every step of how a NeRF turns photos into a 3D scene."
+    ],
+    highlights: [],
+    languages: ["Python"],
+    stack: ["PyTorch", "3D reconstruction"],
+    role: "Solo project",
+    links: [],
+    video: "",
+    cover: "images/nerf-from-scratch/cover.jpg",
+    gallery: [
+      { src: "images/nerf-from-scratch/1.jpg", caption: "" },
+      { src: "images/nerf-from-scratch/2.jpg", caption: "" },
+      { src: "images/nerf-from-scratch/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "prosthetic-hand",
+    group: "personal",
+    title: "Prosthetic hand",
+    meta: "",
+    summary: "A prosthetic hand designed in SolidWorks, with spherical joints where the fingers meet the palm.",
+    overview: [
+      "A prosthetic hand I designed myself in SolidWorks. Each finger has five degrees of freedom, with a spherical joint where the finger meets the palm."
+    ],
+    highlights: [],
+    languages: [],
+    stack: ["SolidWorks"],
+    role: "Solo project",
+    links: [],
+    video: "",
+    cover: "images/prosthetic-hand/cover.jpg",
+    gallery: [
+      { src: "images/prosthetic-hand/1.jpg", caption: "" },
+      { src: "images/prosthetic-hand/2.jpg", caption: "" },
+      { src: "images/prosthetic-hand/3.jpg", caption: "" }
+    ]
+  }
+
+];
