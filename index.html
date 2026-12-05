@@ -75,6 +75,7 @@
   .entry-content figure { margin: 0 0 1.6em; }
   .entry-content img { display: block; width: 100%; height: auto; }
   .entry-content iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; }
+  .entry-content figure.short iframe { aspect-ratio: 9 / 16; width: min(100%, 340px); }
   .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .entry-content figcaption { font-size: 18px; color: var(--gray); margin-top: 6px; line-height: 1.4; }
   .entry-content b.k { font-family: var(--sans); font-size: 17px; font-weight: 700; }
@@ -246,7 +247,7 @@
     var links = (p.links || []).map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + '</a>'; }).join(', ');
     var vlist = (p.videos || []).concat(p.video ? [{ id: p.video, title: '' }] : []);
     var videos = vlist.map(function (v) {
-      return '<figure><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '" title="' + esc(v.title || p.title + ' video') + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
+      return '<figure' + (v.short ? ' class="short"' : '') + '><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '" title="' + esc(v.title || p.title + ' video') + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
         (v.title ? '<figcaption>' + esc(v.title) + '</figcaption>' : '') + '</figure>';
     }).join('');
     var gallery = (p.gallery || []).map(function (g) {
