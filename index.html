@@ -76,7 +76,6 @@
   .entry-content img { display: block; width: 100%; height: auto; }
   .entry-content iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; }
   .entry-content figure.short iframe { aspect-ratio: 9 / 16; width: min(100%, 340px); }
-  .entry-content figure.feat img { width: auto; max-width: 100%; }
   .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .entry-content figcaption { font-size: 18px; color: var(--gray); margin-top: 6px; line-height: 1.4; }
   .entry-content b.k { font-family: var(--sans); font-size: 17px; font-weight: 700; }
@@ -235,7 +234,7 @@
   }
   document.getElementById('tiles-academic').innerHTML = P.map(tile).join('');
 
-  // Project page: bold title, date line, featured image, then plain captions with media
+  // Project page: bold title, date line, then plain text with videos and images (the cover is only the tile)
   function line(label, value) { return value ? '<p><b class="k">' + label + ':</b> ' + value + '</p>' : ''; }
   function detail(p, i) {
     var links = (p.links || []).map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + '</a>'; }).join(', ');
@@ -251,7 +250,6 @@
     var prev = P[i - 1], next = P[i + 1];
     return '<header class="entry-header"><h1 class="entry-title">' + esc(p.title) + '</h1>' + (p.meta ? '<p class="entry-meta">' + esc(p.meta) + '</p>' : '') + '</header>' +
       '<div class="entry-content col">' +
-        (p.cover ? '<figure class="feat"><img src="' + esc(p.cover) + '" alt="' + esc(p.title) + '"></figure>' : '') +
         (p.overview || [p.summary]).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
         line('Languages', esc((p.languages || []).join(', '))) + line('Tools', esc((p.stack || []).join(', '))) + line('Role', esc(p.role || '')) + line('Links', links) +
         ((p.highlights || []).length ? '<p>Highlights</p><ul>' + p.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
