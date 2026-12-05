@@ -370,9 +370,8 @@ window.PROJECTS = [
     videos: [],
     cover: "images/lidar-deskewing-calibration/cover.jpg",
     gallery: [
-      { src: "images/lidar-deskewing-calibration/1.jpg", caption: "" },
-      { src: "images/lidar-deskewing-calibration/2.jpg", caption: "" },
-      { src: "images/lidar-deskewing-calibration/3.jpg", caption: "" }
+      { src: "images/lidar-deskewing-calibration/1.jpg", caption: "LiDAR scan before calibration" },
+      { src: "images/lidar-deskewing-calibration/2.jpg", caption: "LiDAR scan calibrated against the ground" }
     ]
   },
 
