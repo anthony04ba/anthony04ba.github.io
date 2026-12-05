@@ -397,7 +397,9 @@ window.PROJECTS = [
     stack: ["PCL", "INS", "DBSCAN"],
     role: "",
     links: [],
-    videos: [],
+    videos: [
+      { id: "fkOU_3jzlJY", title: "DBSCAN clustering of the scene into about 40 objects (clustered point clouds)" }
+    ],
     cover: "images/lidar-point-motion-classification/cover.jpg",
     gallery: [
       { src: "images/lidar-point-motion-classification/1.jpg", caption: "" },
