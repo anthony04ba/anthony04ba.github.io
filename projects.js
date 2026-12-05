@@ -145,7 +145,10 @@ window.PROJECTS = [
     stack: ["ROS 2", "Nav2", "SLAM Toolbox", "Gazebo", "TurtleBot3"],
     role: "",
     links: [],
-    videos: [],
+    videos: [
+      { id: "ENnsvSlOV0c", title: "Gazebo simulation" },
+      { id: "mkvzikY2zkE", title: "RViz view" },
+    ],
     cover: "images/maze-solving-robot/cover.jpg",
     gallery: [
       { src: "images/maze-solving-robot/1.jpg", caption: "" },
