@@ -252,6 +252,37 @@ window.PROJECTS = [
   },
 
   {
+    slug: "u-beam-heat-transfer",
+    group: "academic",
+    title: "Heat transfer simulation of an inverted 2D U beam",
+    meta: "MEN310 Heat Transfer, Spring 2025",
+    summary: "Transient 2D heat transfer in an inverted U-shaped steel channel, solved in MATLAB and checked against an Ansys FEA simulation.",
+    overview: [
+      "I implemented a transient 2D heat transfer analysis of an inverted U-shaped AISI 304 stainless steel channel in MATLAB, when the exhaust gas inside suddenly rises from 20 \u00b0C to 180 \u00b0C. I solved it with an explicit finite difference method and an implicit one, using Gauss-Seidel iteration and matrix inversion.",
+      "My friend Joy Harb ran an Ansys FEA simulation as the reference. The explicit and Gauss-Seidel results matched it closely, with heat concentrating at the inner corners, so the report recommends fins there. The matrix inversion result diverged at this node count."
+    ],
+    highlights: [
+      "Explicit and implicit finite difference methods in MATLAB, using the channel's symmetry",
+      "Ansys FEA reference run by Joy Harb",
+      "Fins recommended at the inner corners"
+    ],
+    languages: ["MATLAB"],
+    stack: ["MATLAB", "Finite difference method", "Ansys", "Finite element analysis"],
+    role: "Numerical analysis in MATLAB (FEA in Ansys by Joy Harb)",
+    links: [],
+    videos: [],
+    cover: "images/u-beam-heat-transfer/cover.jpg",
+    gallery: [
+      { src: "images/u-beam-heat-transfer/1.jpg", caption: "The channel: AISI 304 stainless steel, exhaust gas inside" },
+      { src: "images/u-beam-heat-transfer/3.jpg", caption: "Temperature field with the explicit method (MATLAB)" },
+      { src: "images/u-beam-heat-transfer/4.jpg", caption: "Temperature field with the implicit method, Gauss-Seidel (MATLAB)" },
+      { src: "images/u-beam-heat-transfer/5.jpg", caption: "Matrix inversion result, which diverged at this node count (MATLAB)" },
+      { src: "images/u-beam-heat-transfer/6.jpg", caption: "Temperature profile (Ansys, by Joy Harb)" },
+      { src: "images/u-beam-heat-transfer/7.jpg", caption: "Heat flux profile (Ansys, by Joy Harb)" }
+    ]
+  },
+
+  {
     slug: "uav-follow-me",
     group: "academic",
     title: "UAV follow-me perception",
