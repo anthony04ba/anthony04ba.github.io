@@ -147,11 +147,6 @@
       <div class="tiles" id="tiles-academic"></div>
     </section>
 
-    <section class="part" id="personal">
-      <header class="entry-header"><h2 class="entry-title">Personal projects</h2></header>
-      <div class="tiles" id="tiles-personal"></div>
-    </section>
-
     <section class="part" id="about">
       <header class="entry-header"><h2 class="entry-title">About</h2></header>
       <div class="entry-content col">
@@ -238,9 +233,7 @@
       (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : '') +
       '<span class="cap">' + esc(p.title) + '</span></a>';
   }
-  ['academic', 'personal'].forEach(function (g) {
-    document.getElementById('tiles-' + g).innerHTML = P.filter(function (p) { return p.group === g; }).map(tile).join('');
-  });
+  document.getElementById('tiles-academic').innerHTML = P.map(tile).join('');
 
   // Project page: bold title, date line, featured image, then plain captions with media
   function line(label, value) { return value ? '<p><b class="k">' + label + ':</b> ' + value + '</p>' : ''; }

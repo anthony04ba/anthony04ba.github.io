@@ -6,7 +6,7 @@
 
   Fields (all optional except slug, group, title, summary):
     slug       short id used in the page address, e.g. "scouthawk" -> #/p/scouthawk
-    group      "academic" or "personal"
+    group      not used any more (all projects show under "Projects")
     title      project name
     meta       one line of context: course, award, status
     summary    the teaser shown on the card (one or two sentences)
