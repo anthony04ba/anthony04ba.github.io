@@ -367,7 +367,9 @@ window.PROJECTS = [
     stack: ["PCL", "INS", "RANSAC"],
     role: "",
     links: [],
-    videos: [],
+    videos: [
+      { id: "qreo4T8nYI8", title: "Ground plane estimation with RANSAC (plane in green, max 1000 iterations, epsilon = 20 cm)" }
+    ],
     cover: "images/lidar-deskewing-calibration/cover.jpg",
     gallery: [
       { src: "images/lidar-deskewing-calibration/1.jpg", caption: "LiDAR scan before calibration" },
