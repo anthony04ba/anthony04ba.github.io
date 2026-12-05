@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Baroud – Robotics &amp; Perception</title>
+<meta name="description" content="Anthony Baroud – mechanical engineering student working on monocular visual SLAM, scene dynamics, 3D mapping and robot perception.">
+<meta property="og:title" content="Anthony Baroud – Robotics &amp; Perception">
+<meta property="og:description" content="Monocular visual SLAM, scene dynamics, 3D mapping and perception for field and aerial robots.">
+<style>
+  :root {
+    --ink: #111; --gray: #767676; --blue: #0073aa; --rule: #ddd;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    --serif: "Hoefler Text", Garamond, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: #fff; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: #fff; color: var(--ink); font: 22px/1.8 var(--serif); -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { color: #00405d; text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .wrap { width: 100%; max-width: 1456px; margin: 0 auto; padding: 0 24px; }
+  .col { width: 66.4%; }
+
+  /* Header: name, tagline, project menu, social icons */
+  .site-header { padding: 56px 0 0; }
+  .branding { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; font-size: 24.75px; line-height: 1.2; }
+  .site-title { font-family: var(--sans); font-weight: 400; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; }
+  .site-title:hover { color: var(--ink); text-decoration: none; }
+  .portrait { position: relative; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #eee; display: inline-grid; place-items: center; align-self: center; }
+  .portrait span { font: 600 12px var(--sans); color: var(--gray); }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tagline { color: var(--gray); }
+  .tagline::before { content: ""; display: inline-block; width: 24px; border-top: 1px solid var(--gray); vertical-align: middle; margin-right: 10px; }
+  nav.menu { position: relative; margin-top: 8px; }
+  nav.menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+  nav.menu a, .menu-btn { font: 700 24.75px/1.25 var(--sans); }
+  .menu-btn { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--blue); cursor: pointer; padding: 0; position: relative; margin-left: 2px; }
+  .menu-btn::before { content: "• • •"; position: absolute; inset: 0; color: #fff; font: 700 7px/24px var(--sans); letter-spacing: 1px; text-align: center; }
+  .more { position: absolute; z-index: 10; top: 36px; left: 0; min-width: 300px; max-width: 92vw; background: #fff; border-radius: 6px; box-shadow: 0 6px 26px rgba(0, 0, 0, .18); padding: 10px 0; }
+  nav.menu .more a { display: block; padding: 6px 20px; font: 600 18px/1.3 var(--sans); }
+  .more hr { border: 0; border-top: 1px solid var(--rule); margin: 8px 0; }
+  .social { display: flex; gap: 8px; margin-top: 10px; }
+  .social a { display: inline-flex; width: 28px; height: 28px; color: var(--ink); }
+  .social a:hover { color: var(--blue); }
+  .social svg { width: 100%; height: 100%; fill: currentColor; }
+
+  main.wrap { padding-top: 130px; }
+  .entry-header { margin-bottom: 0; }
+  .entry-title, h2.entry-title { font-family: var(--sans); font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .entry-title::before { content: ""; display: block; width: 40px; border-top: 2px solid var(--ink); margin: 0 0 30px; }
+  h1.entry-title { font-size: 49.5px; line-height: 1.2; }
+  h2.entry-title { font-size: 40px; line-height: 1.2; }
+  .entry-meta { font: 700 14px/1.6 var(--sans); color: var(--gray); margin: 18px 0 0; }
+  section.part { padding-top: 96px; scroll-margin-top: 24px; }
+  section.part:first-child { padding-top: 0; }
+
+  /* Home: masonry of rounded image tiles with a caption on each */
+  .tiles { column-count: 4; column-gap: 24px; margin-top: 44px; }
+  .tile { position: relative; display: block; margin: 0 0 24px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #2c3440; color: #fff; }
+  .tile:hover { text-decoration: none; color: #fff; }
+  .tile img { display: block; width: 100%; height: auto; }
+  .tile.no-cover { aspect-ratio: 4 / 3; }
+  .tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 12px 10px; text-align: center; font: 17px/1.25 var(--serif); background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.72)); }
+  .tile:hover img { filter: brightness(1.08); }
+  .tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* Text under the grid, and project pages: left-aligned column */
+  .entry-content { margin-top: 56px; }
+  .entry-content p { margin: 0 0 1.4em; }
+  .entry-content ul { margin: 0 0 1.4em; padding-left: 1.3em; }
+  .entry-content li { margin-bottom: .3em; }
+  .entry-content figure { margin: 0 0 1.6em; }
+  .entry-content img { display: block; width: 100%; height: auto; }
+  .entry-content iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; margin-bottom: 1.6em; }
+  .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .entry-content figcaption { font-size: 18px; color: var(--gray); margin-top: 6px; line-height: 1.4; }
+  .entry-content b.k { font-family: var(--sans); font-size: 17px; font-weight: 700; }
+  .entry-content .date { font: 700 14px var(--sans); color: var(--gray); }
+  .pub { margin: 0 0 1.4em; }
+  dl.skills { margin: 0; }
+  dl.skills dt { font: 700 18px var(--sans); margin-top: 12px; }
+  dl.skills dd { margin: 0; }
+
+  .post-nav { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 24px; }
+  .post-nav a { display: block; max-width: 48%; font-family: var(--sans); }
+  .post-nav small { display: block; font: 700 14px var(--sans); color: var(--gray); }
+  .post-nav strong { font: 700 22px/1.3 var(--sans); color: var(--ink); }
+  .post-nav a:hover strong { color: var(--blue); }
+  .post-nav .next { margin-left: auto; text-align: right; }
+
+  dialog#lb { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
+  dialog#lb::backdrop { background: rgba(0, 0, 0, .88); }
+  dialog#lb img { display: block; max-width: 94vw; max-height: 86vh; cursor: zoom-out; }
+  dialog#lb p { color: #fff; font: 15px var(--sans); margin: 10px 0 0; text-align: center; }
+
+  footer { padding: 96px 0 40px; font: 15px var(--sans); color: var(--gray); }
+
+  @media (max-width: 1000px) { .tiles { column-count: 3; } .col { width: 100%; } }
+  @media (max-width: 680px) {
+    body { font-size: 20px; }
+    .tiles { column-count: 2; column-gap: 16px; } .tile { margin-bottom: 16px; }
+    h1.entry-title { font-size: 36px; } h2.entry-title { font-size: 32px; }
+    nav.menu a, .menu-btn { font-size: 20px; } .branding { font-size: 22px; }
+    main.wrap { padding-top: 64px; } section.part { padding-top: 64px; }
+    .tile .cap { font-size: 15px; }
+  }
+  @media (max-width: 440px) { .tiles { column-count: 1; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="branding">
+      <a class="site-title" href="#projects" aria-label="Anthony Baroud, home">
+        <span class="portrait"><span aria-hidden="true">AB</span><img src="images/photo.jpg" alt="" width="34" height="34"></span>
+        Anthony Baroud
+      </a>
+      <span class="tagline">Robotics &amp; Perception</span>
+    </div>
+
+    <nav class="menu" aria-label="Projects">
+      <ul id="menu-list"></ul>
+      <div class="more" id="more" hidden></div>
+    </nav>
+
+    <div class="social">
+      <a href="https://linkedin.com/in/anthonybaroud" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 110-3.4 1.7 1.7 0 010 3.4zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.9 13 12.9 14.300V19h-3V9.500h2.800v1.300c.4-.8 1.400-1.500 2.800-1.500 3 0 3.500 2 3.500 4.500V19z"/></svg></a>
+      <a href="mailto:anthonyjbaroud@hotmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.200l-8 5-8-5V6l8 5 8-5v2.200z"/></svg></a>
+      <a href="https://www.youtube.com/playlist?list=PLVeFUcAm8ZAs" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 001.800-1.800C22 15.200 22 12 22 12s0-3.200-.4-4.800zM10 15V9l5.200 3L10 15z"/></svg></a>
+      <a href="https://github.com/anthony04ba" aria-label="GitHub and links"><svg viewBox="0 0 24 24"><path d="M3.900 12a3.100 3.100 0 013.100-3.100h4V7H7a5 5 0 000 10h4v-1.900H7A3.100 3.100 0 013.900 12zM8 13h8v-2H8v2zm9-6h-4v1.900h4a3.100 3.100 0 010 6.200h-4V17h4a5 5 0 000-10z"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Home -->
+  <div id="list">
+    <section class="part" id="projects">
+      <header class="entry-header"><h1 class="entry-title">Projects</h1></header>
+      <div class="tiles" id="tiles-academic"></div>
+    </section>
+
+    <section class="part" id="personal">
+      <header class="entry-header"><h2 class="entry-title">Personal projects</h2></header>
+      <div class="tiles" id="tiles-personal"></div>
+    </section>
+
+    <section class="part" id="about">
+      <header class="entry-header"><h2 class="entry-title">About</h2></header>
+      <div class="entry-content col">
+        <p>I'm a mechanical engineering student at Notre Dame University – Louaize in Lebanon, graduating in Spring 2027. I work on monocular visual SLAM, scene dynamics, 3D mapping and perception for field and aerial robots.</p>
+        <p>Right now I'm at the Vision and Robotics Lab at the American University of Beirut, working out how to tell what in a scene is moving from inside a real-time monocular SLAM system. I'm applying to PhD programs in robot perception for Fall 2027.</p>
+      </div>
+    </section>
+
+    <section class="part" id="research">
+      <header class="entry-header"><h2 class="entry-title">Research</h2></header>
+      <div class="entry-content col">
+        <p class="date">June 2025 – present</p>
+        <p><b>Vision and Robotics Lab, American University of Beirut.</b> Part-time research intern, working with Nicolas Abboud. Hybrid monocular visual SLAM, and detecting and estimating what in a scene is moving, from inside a SLAM system that has to stay real-time.</p>
+        <p class="pub">N. Abboud, <b>A. Baroud</b>, K. Saad, A. Srebreniak Yang, I. Elhajj, D. Asmar, J. S. Zelek. <i>Photogrammetric and Deep Learned Hybrid Monocular Visual SLAM.</i> Submitted to IEEE Robotics and Automation Letters (RA-L), 2026.</p>
+      </div>
+    </section>
+
+    <section class="part" id="internships">
+      <header class="entry-header"><h2 class="entry-title">Internships</h2></header>
+      <div class="entry-content col">
+        <p class="date">June – August 2026</p>
+        <p><b>DREAM Lab, Georgia Tech Europe / CNRS.</b> Research intern in Metz, France, supervised by Prof. Stephanie Aravecchia. 3D scene graphs and volumetric mapping for agricultural robots, tested in NVIDIA Isaac Sim and on field robots.</p>
+      </div>
+    </section>
+
+    <section class="part" id="skills">
+      <header class="entry-header"><h2 class="entry-title">Skills</h2></header>
+      <div class="entry-content col">
+        <dl class="skills">
+          <dt>Robotics and perception</dt>
+          <dd>SLAM, robot perception, mapping, camera calibration, 3D geometry, sensor fusion, YOLO, RANSAC, PCL</dd>
+          <dt>Software</dt>
+          <dd>Python, C++, CMake, PyTorch, OpenCV, ROS 2, MATLAB, Bash, Git, Docker, Linux</dd>
+          <dt>Simulation and hardware</dt>
+          <dd>Gazebo, NVIDIA Isaac Sim, PX4, SolidWorks (CSWP certified), Autodesk Inventor, VHDL</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part" id="contact">
+      <header class="entry-header"><h2 class="entry-title">Contact</h2></header>
+      <div class="entry-content col">
+        <p>Email me at <a href="mailto:anthonyjbaroud@hotmail.com">anthonyjbaroud@hotmail.com</a>. I'm also on <a href="https://linkedin.com/in/anthonybaroud">LinkedIn</a>, <a href="https://github.com/anthony04ba">GitHub</a> and <a href="https://www.youtube.com/playlist?list=PLVeFUcAm8ZAs">YouTube</a>, and my <a href="cv.pdf">CV</a> has the full details.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- One project, filled in from projects.js -->
+  <article id="detail" hidden></article>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Anthony Baroud. Jeita, Lebanon.</div>
+</footer>
+
+<dialog id="lb" aria-label="Image viewer"><img alt=""><p></p></dialog>
+
+<script>
+/*
+  All project content lives here. index.html reads this list and builds
+  the teaser cards and the full project pages from it.
+
+  To add a project, copy one block, change the fields and add its images.
+
+  Fields (all optional except slug, group, title, summary):
+    slug       short id used in the page address, e.g. "scouthawk" -> #/p/scouthawk
+    group      "academic" or "personal"
+    title      project name
+    meta       one line of context: course, award, status
+    summary    the teaser shown on the card (one or two sentences)
+    overview   list of paragraphs for the project page
+    highlights list of short bullet points
+    languages  programming languages used (row hidden when empty)
+    stack      tools, libraries, hardware (row hidden when empty)
+    role       what you did (row hidden when empty)
+    links      [{ label, url }]
+    video      YouTube video id for a demo, e.g. "dQw4w9WgXcQ" (hidden when empty)
+    cover      card and page image, 16:10 works best
+    gallery    [{ src, caption }]  images missing from the repo are skipped
+
+  Images go in images/<slug>/ . cover.jpg is the cover; 1.jpg, 2.jpg, 3.jpg are the gallery.
+  A project without a cover shows as a text-only card.
+*/
+window.PROJECTS = [
+
+  {
+    slug: "scouthawk",
+    group: "academic",
+    title: "ScoutHawk: wildfire-detection UAV",
+    meta: "Final-year graduation project",
+    summary: "A drone that spots wildfires early and works out where the fire is on the map.",
+    overview: [
+      "ScoutHawk is an autonomous UAV built to catch wildfires early. A Jetson Orin Nano on board runs YOLO segmentation models that find fire and smoke in the live camera feed, and a PX4 flight controller flies the aircraft.",
+      "The drone carries an RGB camera and a FLIR Lepton thermal camera. I calibrated each camera, then calibrated them against each other, so a fire found in the RGB image can be checked against the thermal image.",
+      "Once a fire is detected in 2D, its position on the ground is worked out from the drone's GPS and a digital elevation model (DEM)."
+    ],
+    highlights: [
+      "Separate YOLO models trained for fire and for smoke",
+      "RGB–thermal calibration: intrinsics for each camera, then stereo extrinsics",
+      "Fire geolocation from 2D detections, GPS and a DEM",
+      "Jetson connected to the flight controller over UART, with a live view from a laptop over Wi-Fi"
+    ],
+    languages: [],
+    stack: ["YOLO", "NVIDIA Jetson Orin Nano", "PX4", "FLIR Lepton thermal camera", "OpenCV"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/scouthawk/cover.jpg",
+    gallery: [
+      { src: "images/scouthawk/1.jpg", caption: "" },
+      { src: "images/scouthawk/2.jpg", caption: "" },
+      { src: "images/scouthawk/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "mechabob",
+    group: "academic",
+    title: "MechaBoB: RC excavator robot",
+    meta: "1st place, ASME EFX",
+    summary: "A fully 3D-printed remote-controlled excavator, driven over a video feed. I built the electronics.",
+    overview: [
+      "MechaBoB is a 3D-printed remote-controlled excavator built for the ASME IAM3D (eFx) R.O.V.E.R. competition, where our team placed first. The operator drives it from a video feed with no direct view of the work area, and it has to gather sand, rocks and metals.",
+      "I worked with mechanical engineering students who designed the machine in SolidWorks. I was responsible for the circuit and all the electronics: choosing components, designing and soldering the circuit, and writing the firmware."
+    ],
+    highlights: [
+      "ESP32 firmware in C++ reading a FlySky RC receiver",
+      "ESP32-CAM video stream for FPV driving",
+      "Component selection, circuit design and soldering",
+      "First place at the competition"
+    ],
+    languages: ["C++"],
+    stack: ["ESP32", "ESP32-CAM", "FlySky RC", "SolidWorks", "3D printing"],
+    role: "Electronics and firmware",
+    links: [{ label: "Award credential", url: "https://credentials.asme.org/2fa573b9-3e71-4e05-b8ed-1bad8bd9b057" }],
+    video: "",
+    cover: "images/mechabob/cover.jpg",
+    gallery: [
+      { src: "images/mechabob/1.jpg", caption: "" },
+      { src: "images/mechabob/2.jpg", caption: "" },
+      { src: "images/mechabob/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "visual-lidar-imu-odometry",
+    group: "academic",
+    title: "Visual–LiDAR–IMU odometry",
+    meta: "MEN540 final project",
+    summary: "Monocular ORB visual odometry, with metric scale from LiDAR and heading from the IMU, checked against GNSS.",
+    overview: [
+      "A single camera can estimate how it moves but not how big the world is. This project fixes that by fusing three sensors: ORB-feature visual odometry from a monocular camera, a 3D LiDAR that supplies metric scale, and an IMU that supplies yaw.",
+      "The result is a 6-DoF trajectory, which I validated against GNSS ground truth using absolute trajectory error (ATE)."
+    ],
+    highlights: [
+      "Monocular ORB visual odometry with PnP + RANSAC pose estimation",
+      "LiDAR-corrected metric scale",
+      "IMU yaw fusion",
+      "Evaluated against GNSS with ATE"
+    ],
+    languages: [],
+    stack: ["ORB features", "PnP + RANSAC", "3D LiDAR", "IMU", "GNSS"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/visual-lidar-imu-odometry/cover.jpg",
+    gallery: [
+      { src: "images/visual-lidar-imu-odometry/1.jpg", caption: "" },
+      { src: "images/visual-lidar-imu-odometry/2.jpg", caption: "" },
+      { src: "images/visual-lidar-imu-odometry/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "maze-solving-robot",
+    group: "academic",
+    title: "LiDAR maze-solving robot",
+    meta: "MEN401 final project",
+    summary: "A TurtleBot3 that maps a Gazebo maze and solves it with its own A* planner.",
+    overview: [
+      "A TurtleBot3 in a custom Gazebo maze. The robot first maps the maze with ROS 2 SLAM Toolbox, then plans a route through it and follows that route.",
+      "The planner is a custom A* node I wrote, and the robot follows the path with a proportional controller. I tuned the Nav2 costmaps so the robot keeps a safe distance from walls."
+    ],
+    highlights: [
+      "Mapping with ROS 2 SLAM Toolbox",
+      "Tuned Nav2 costmaps",
+      "Custom A* planner node",
+      "Proportional path-tracking controller"
+    ],
+    languages: [],
+    stack: ["ROS 2", "Nav2", "SLAM Toolbox", "Gazebo", "TurtleBot3"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/maze-solving-robot/cover.jpg",
+    gallery: [
+      { src: "images/maze-solving-robot/1.jpg", caption: "" },
+      { src: "images/maze-solving-robot/2.jpg", caption: "" },
+      { src: "images/maze-solving-robot/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "manipulator-pick-and-place",
+    group: "academic",
+    title: "5-DOF manipulator pick-and-place",
+    meta: "MEN540 milestone project",
+    summary: "Inverse kinematics and smooth trajectories for a 5-DOF arm that sorts colored boxes.",
+    overview: [
+      "I modeled a 5-DOF spherical manipulator with Denavit–Hartenberg parameters and derived its inverse kinematics in closed form, all in Python.",
+      "Motion between poses uses quintic trajectories, and the planner steers around singularities. In simulation, the arm sorts seven colored boxes."
+    ],
+    highlights: [
+      "DH-based model of a 5-DOF spherical manipulator",
+      "Closed-form inverse kinematics",
+      "Quintic trajectories with singularity avoidance",
+      "Simulated sorting of seven colored boxes"
+    ],
+    languages: ["Python"],
+    stack: ["Denavit–Hartenberg model", "Inverse kinematics", "Trajectory planning"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/manipulator-pick-and-place/cover.jpg",
+    gallery: [
+      { src: "images/manipulator-pick-and-place/1.jpg", caption: "" },
+      { src: "images/manipulator-pick-and-place/2.jpg", caption: "" },
+      { src: "images/manipulator-pick-and-place/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "uav-follow-me",
+    group: "academic",
+    title: "UAV follow-me perception",
+    meta: "",
+    summary: "Tracking a person from a drone camera and estimating how far away they are.",
+    overview: [
+      "The perception side of a drone that follows a person. I benchmarked several YOLO backbones paired with ByteTrack and BoT-SORT trackers to see which combination follows a person most reliably.",
+      "For each tracked person I estimated depth from eroded segmentation masks, then recovered their pose relative to the camera."
+    ],
+    highlights: [
+      "YOLO backbones benchmarked with ByteTrack and BoT-SORT",
+      "Per-person depth from eroded segmentation masks",
+      "Pose recovered relative to the camera"
+    ],
+    languages: [],
+    stack: ["YOLO", "ByteTrack", "BoT-SORT"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/uav-follow-me/cover.jpg",
+    gallery: [
+      { src: "images/uav-follow-me/1.jpg", caption: "" },
+      { src: "images/uav-follow-me/2.jpg", caption: "" },
+      { src: "images/uav-follow-me/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "lidar-point-clouds",
+    group: "academic",
+    title: "LiDAR point cloud processing",
+    meta: "",
+    summary: "De-skewing LiDAR scans with INS data, and classifying points as static or moving.",
+    overview: [
+      "Two related problems on LiDAR data. The first is de-skewing: a LiDAR keeps moving while it scans, so each scan is distorted. I corrected this by compensating the motion in the INS frame.",
+      "The second is point motion classification. Using PCD scans and INS data, I classify each point as static or dynamic, with a DBSCAN clustering step. I switched from an adaptive threshold to a fixed displacement threshold, which performed very well. An instructor guided this part of the work."
+    ],
+    highlights: [
+      "Motion compensation of LiDAR scans in the INS frame",
+      "Static and dynamic point classification from PCD files and INS data",
+      "DBSCAN clustering",
+      "Fixed displacement threshold"
+    ],
+    languages: ["C++"],
+    stack: ["PCL", "INS", "DBSCAN"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/lidar-point-clouds/cover.jpg",
+    gallery: [
+      { src: "images/lidar-point-clouds/1.jpg", caption: "" },
+      { src: "images/lidar-point-clouds/2.jpg", caption: "" },
+      { src: "images/lidar-point-clouds/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "risc-processor",
+    group: "academic",
+    title: "RISC processor in VHDL",
+    meta: "EEN424, Fall 2025",
+    summary: "A RISC processor designed in VHDL and verified with Synopsys VCS testbenches.",
+    overview: [
+      "The course project for EEN424: I designed and implemented a RISC processor in VHDL and verified it with testbenches in Synopsys VCS."
+    ],
+    highlights: [],
+    languages: ["VHDL"],
+    stack: ["Synopsys VCS"],
+    role: "",
+    links: [],
+    video: "",
+    cover: "images/risc-processor/cover.jpg",
+    gallery: [
+      { src: "images/risc-processor/1.jpg", caption: "" },
+      { src: "images/risc-processor/2.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "nerf-from-scratch",
+    group: "personal",
+    title: "NeRF from scratch",
+    meta: "In progress",
+    summary: "A neural radiance field written from scratch in PyTorch and trained on scenes I captured with my own camera.",
+    overview: [
+      "A small neural radiance field (NeRF) that I'm writing from scratch in PyTorch. I'm training it on scenes I capture myself with a real camera.",
+      "I'm writing all of the code myself so that I understand every step of how a NeRF turns photos into a 3D scene."
+    ],
+    highlights: [],
+    languages: ["Python"],
+    stack: ["PyTorch", "3D reconstruction"],
+    role: "Solo project",
+    links: [],
+    video: "",
+    cover: "images/nerf-from-scratch/cover.jpg",
+    gallery: [
+      { src: "images/nerf-from-scratch/1.jpg", caption: "" },
+      { src: "images/nerf-from-scratch/2.jpg", caption: "" },
+      { src: "images/nerf-from-scratch/3.jpg", caption: "" }
+    ]
+  },
+
+  {
+    slug: "prosthetic-hand",
+    group: "personal",
+    title: "Prosthetic hand",
+    meta: "",
+    summary: "A prosthetic hand designed in SolidWorks, with spherical joints where the fingers meet the palm.",
+    overview: [
+      "A prosthetic hand I designed myself in SolidWorks. Each finger has five degrees of freedom, with a spherical joint where the finger meets the palm."
+    ],
+    highlights: [],
+    languages: [],
+    stack: ["SolidWorks"],
+    role: "Solo project",
+    links: [],
+    video: "",
+    cover: "images/prosthetic-hand/cover.jpg",
+    gallery: [
+      { src: "images/prosthetic-hand/1.jpg", caption: "" },
+      { src: "images/prosthetic-hand/2.jpg", caption: "" },
+      { src: "images/prosthetic-hand/3.jpg", caption: "" }
+    ]
+  }
+
+];
+
+</script>
+<script>
+(function () {
+  var P = window.PROJECTS || [];
+  var BASE_TITLE = document.title;
+  var listEl = document.getElementById('list'), detailEl = document.getElementById('detail');
+  var lb = document.getElementById('lb');
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // Header menu: first projects as bold links, the rest (and page sections) in the "..." menu
+  var menu = document.getElementById('menu-list'), more = document.getElementById('more');
+  menu.innerHTML = P.slice(0, 4).map(function (p) { return '<li><a href="#/p/' + p.slug + '">' + esc(p.title.split(':')[0]) + '</a></li>'; }).join('') +
+    '<li><button type="button" class="menu-btn" id="menu-btn" aria-label="More" aria-expanded="false" aria-controls="more"></button></li>';
+  more.innerHTML = P.map(function (p) { return '<a href="#/p/' + p.slug + '">' + esc(p.title) + '</a>'; }).join('') +
+    '<hr><a href="#about">About</a><a href="#research">Research</a><a href="#internships">Internships</a><a href="#contact">Contact</a><a href="cv.pdf">CV</a>';
+  var btn = document.getElementById('menu-btn');
+  function toggle(open) { more.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); toggle(more.hidden); });
+  document.addEventListener('click', function (e) { if (!more.hidden && !more.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+
+  // Home tiles
+  function tile(p) {
+    return '<a class="tile' + (p.cover ? '' : ' no-cover') + '" id="card-' + p.slug + '" href="#/p/' + p.slug + '" title="' + esc(p.summary) + '">' +
+      (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : '') +
+      '<span class="cap">' + esc(p.title) + '</span></a>';
+  }
+  ['academic', 'personal'].forEach(function (g) {
+    document.getElementById('tiles-' + g).innerHTML = P.filter(function (p) { return p.group === g; }).map(tile).join('');
+  });
+
+  // Project page: bold title, date line, featured image, then plain captions with media
+  function line(label, value) { return value ? '<p><b class="k">' + label + ':</b> ' + value + '</p>' : ''; }
+  function detail(p, i) {
+    var links = (p.links || []).map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + '</a>'; }).join(', ');
+    var gallery = (p.gallery || []).map(function (g) {
+      return '<figure><button type="button" class="zoom" data-src="' + esc(g.src) + '" data-cap="' + esc(g.caption || '') + '"><img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title) + '" loading="lazy"></button>' +
+        (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure>';
+    }).join('');
+    var prev = P[i - 1], next = P[i + 1];
+    return '<header class="entry-header"><h1 class="entry-title">' + esc(p.title) + '</h1>' + (p.meta ? '<p class="entry-meta">' + esc(p.meta) + '</p>' : '') + '</header>' +
+      '<div class="entry-content col">' +
+        (p.cover ? '<figure class="feat"><img src="' + esc(p.cover) + '" alt="' + esc(p.title) + '"></figure>' : '') +
+        (p.overview || [p.summary]).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+        line('Languages', esc((p.languages || []).join(', '))) + line('Tools', esc((p.stack || []).join(', '))) + line('Role', esc(p.role || '')) + line('Links', links) +
+        ((p.highlights || []).length ? '<p>Highlights</p><ul>' + p.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
+        (p.video ? '<p>Demo</p><iframe src="https://www.youtube-nocookie.com/embed/' + esc(p.video) + '" title="' + esc(p.title) + ' demo" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>' : '') +
+        (gallery ? '<div class="media"><p>Images</p>' + gallery + '</div>' : '') +
+        '<nav class="post-nav" aria-label="More projects">' +
+          (prev ? '<a href="#/p/' + prev.slug + '"><small>Previous project</small><strong>' + esc(prev.title) + '</strong></a>' : '') +
+          (next ? '<a class="next" href="#/p/' + next.slug + '"><small>Next project</small><strong>' + esc(next.title) + '</strong></a>' : '') +
+        '</nav>' +
+      '</div>';
+  }
+
+  // Routing: #/p/<slug> shows a project, anything else shows the home page
+  var lastSlug = null;
+  function route() {
+    toggle(false);
+    var m = location.hash.match(/^#\/p\/([\w-]+)/), i = -1;
+    if (m) i = P.findIndex(function (p) { return p.slug === m[1]; });
+    if (i >= 0) {
+      detailEl.innerHTML = detail(P[i], i);
+      listEl.hidden = true; detailEl.hidden = false;
+      document.title = P[i].title + ' – Anthony Baroud';
+      lastSlug = P[i].slug;
+      window.scrollTo(0, 0);
+    } else {
+      var wasDetail = !detailEl.hidden;
+      detailEl.hidden = true; listEl.hidden = false; detailEl.innerHTML = '';
+      document.title = BASE_TITLE;
+      var id = decodeURIComponent(location.hash.slice(1));
+      var target = id && document.getElementById(id);
+      if (wasDetail && lastSlug && document.getElementById('card-' + lastSlug) && (!id || id === 'projects')) {
+        document.getElementById('card-' + lastSlug).scrollIntoView({ block: 'center' });
+      } else if (target) { target.scrollIntoView(); }
+      else if (wasDetail) { window.scrollTo(0, 0); }
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Images that don't exist yet: drop their slot instead of showing a broken icon
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG') return;
+    if (t.closest('.portrait')) { t.remove(); return; }
+    var tl = t.closest('.tile'), f = t.closest('figure');
+    if (tl) { t.remove(); tl.classList.add('no-cover'); return; }
+    if (f) f.remove();
+    var md = document.querySelector('.media');
+    if (md && !md.querySelector('img')) md.remove();
+  }, true);
+  var pi = document.querySelector('.portrait img');
+  if (pi && pi.complete && pi.naturalWidth === 0) pi.remove();
+
+  // Image viewer
+  document.addEventListener('click', function (e) {
+    var z = e.target.closest && e.target.closest('.zoom');
+    if (z && lb.showModal) {
+      lb.querySelector('img').src = z.dataset.src; lb.querySelector('img').alt = z.dataset.cap;
+      lb.querySelector('p').textContent = z.dataset.cap;
+      lb.showModal();
+    } else if (e.target === lb || (e.target.closest && e.target.closest('dialog#lb'))) { lb.close(); }
+  });
+})();
+</script>
+</body>
+</html>
