@@ -206,7 +206,11 @@ window.PROJECTS = [
     stack: ["YOLO", "ByteTrack", "BoT-SORT"],
     role: "",
     links: [],
-    videos: [],
+    videos: [
+      { id: "Jb7FjPPB8UU", title: "Segmentation and tracking" },
+      { id: "8SOQxcLSAOk", title: "Depth sampling" },
+      { id: "oClZy3ONmBI", title: "State estimation" },
+    ],
     cover: "images/uav-follow-me/cover.jpg",
     gallery: [
       { src: "images/uav-follow-me/1.jpg", caption: "" },
