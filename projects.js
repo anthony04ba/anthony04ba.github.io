@@ -90,6 +90,7 @@ window.PROJECTS = [
     ],
     cover: "images/mechabob/cover.jpg",
     gallery: [
+      { src: "images/mechabob/perspective.jpg", caption: "SolidWorks perspective view" },
       { src: "images/mechabob/1.jpg", caption: "" },
       { src: "images/mechabob/2.jpg", caption: "" },
       { src: "images/mechabob/3.jpg", caption: "" }
