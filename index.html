@@ -58,6 +58,9 @@
   section.part:first-child { padding-top: 0; }
 
   /* Home: masonry of rounded image tiles with a caption on each */
+  .pool-title { font-family: var(--sans); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; margin: 56px 0 0; }
+  .pool-title + .tiles { margin-top: 24px; }
+  #projects h1.entry-title + .pool-title { margin-top: 36px; }
   .tiles { column-count: 4; column-gap: 24px; margin-top: 44px; }
   .tile { position: relative; display: block; margin: 0 0 24px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #2c3440; color: #fff; }
   .tile:hover { text-decoration: none; color: #fff; }
@@ -143,7 +146,10 @@
   <div id="list">
     <section class="part" id="projects">
       <header class="entry-header"><h1 class="entry-title">Projects</h1></header>
-      <div class="tiles" id="tiles-academic"></div>
+      <h2 class="pool-title">Robotics and perception</h2>
+      <div class="tiles" id="tiles-robotics"></div>
+      <h2 class="pool-title">Engineering design and analysis</h2>
+      <div class="tiles" id="tiles-engineering"></div>
     </section>
 
     <section class="part" id="about">
@@ -232,7 +238,9 @@
       (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : '') +
       '<span class="cap">' + esc(p.title) + '</span></a>';
   }
-  document.getElementById('tiles-academic').innerHTML = P.map(tile).join('');
+  ['robotics', 'engineering'].forEach(function (g) {
+    document.getElementById('tiles-' + g).innerHTML = P.filter(function (p) { return p.group === g; }).map(tile).join('');
+  });
 
   // Project page: bold title, date line, then plain text with videos and images (the cover is only the tile)
   function line(label, value) { return value ? '<p><b class="k">' + label + ':</b> ' + value + '</p>' : ''; }

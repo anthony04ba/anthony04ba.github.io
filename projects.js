@@ -6,7 +6,7 @@
 
   Fields (all optional except slug, group, title, summary):
     slug       short id used in the page address, e.g. "scouthawk" -> #/p/scouthawk
-    group      not used any more (all projects show under "Projects")
+    group      "robotics" or "engineering" (which pool the tile shows in)
     title      project name
     meta       one line of context: course, award, status
     summary    the teaser shown on the card (one or two sentences)
@@ -27,7 +27,7 @@ window.PROJECTS = [
 
   {
     slug: "scouthawk",
-    group: "academic",
+    group: "robotics",
     title: "ScoutHawk: wildfire-detection UAV",
     meta: "Final-year graduation project",
     summary: "A drone that spots wildfires early and works out where the fire is on the map.",
@@ -64,7 +64,7 @@ window.PROJECTS = [
 
   {
     slug: "mechabob",
-    group: "academic",
+    group: "robotics",
     title: "MechaBoB: RC excavator robot",
     meta: "1st place, ASME EFX",
     summary: "A fully custom RC excavator I designed from scratch in SolidWorks, 3D-printed and assembled at home, and drove with FlySky RC and FPV teleoperation.",
@@ -99,7 +99,7 @@ window.PROJECTS = [
 
   {
     slug: "visual-lidar-imu-odometry",
-    group: "academic",
+    group: "robotics",
     title: "Visual–LiDAR–IMU odometry",
     meta: "MEN540 final project",
     summary: "Monocular ORB visual odometry, with metric scale from LiDAR and heading from the IMU, checked against GNSS.",
@@ -128,7 +128,7 @@ window.PROJECTS = [
 
   {
     slug: "maze-solving-robot",
-    group: "academic",
+    group: "robotics",
     title: "LiDAR maze-solving robot",
     meta: "MEN401 final project",
     summary: "A TurtleBot3 that maps a Gazebo maze and solves it with its own A* planner.",
@@ -160,7 +160,7 @@ window.PROJECTS = [
 
   {
     slug: "manipulator-pick-and-place",
-    group: "academic",
+    group: "robotics",
     title: "5-DOF manipulator pick-and-place",
     meta: "MEN540 milestone project",
     summary: "Inverse kinematics and smooth trajectories for a 5-DOF arm that sorts colored boxes.",
@@ -191,7 +191,7 @@ window.PROJECTS = [
 
   {
     slug: "trailer-truck-flow",
-    group: "academic",
+    group: "engineering",
     title: "2D flow simulation of a trailer truck",
     meta: "MEN321 Fluid Mechanics II",
     summary: "Potential flow simulation of air around a 2D trailer truck in MATLAB, checked against a CFD simulation in Ansys Fluent.",
@@ -223,7 +223,7 @@ window.PROJECTS = [
 
   {
     slug: "stirling-engine",
-    group: "academic",
+    group: "engineering",
     title: "Design and thermal analysis of a Stirling engine",
     meta: "MEN211, with Elie Kazzi and Joy Harb",
     summary: "A study of the Stirling engine with a SolidWorks assembly of a gamma-type engine and a Python analysis of its thermodynamic cycle.",
@@ -253,7 +253,7 @@ window.PROJECTS = [
 
   {
     slug: "u-beam-heat-transfer",
-    group: "academic",
+    group: "engineering",
     title: "Heat transfer simulation of an inverted 2D U beam",
     meta: "MEN310 Heat Transfer, Spring 2025",
     summary: "Transient 2D heat transfer in an inverted U-shaped steel channel, solved in MATLAB and checked against an Ansys FEA simulation.",
@@ -284,7 +284,7 @@ window.PROJECTS = [
 
   {
     slug: "tire-shredder",
-    group: "academic",
+    group: "engineering",
     title: "Design and analysis of a tire shredding machine",
     meta: "MEN437 Mechanical Engineering Design, Fall 2025, with Elie Tanios and Eliot Fadous",
     summary: "A dual shaft machine that shreds whole car tires, designed and analyzed in SolidWorks.",
@@ -314,7 +314,7 @@ window.PROJECTS = [
 
   {
     slug: "uav-follow-me",
-    group: "academic",
+    group: "robotics",
     title: "UAV follow-me perception",
     meta: "",
     summary: "Tracking a person from a drone camera and estimating how far away they are.",
@@ -346,7 +346,7 @@ window.PROJECTS = [
 
   {
     slug: "lidar-deskewing-calibration",
-    group: "academic",
+    group: "robotics",
     title: "Point cloud de-skewing and LiDAR ground calibration",
     meta: "",
     summary: "Correcting scan distortion with INS motion compensation, and calibrating a LiDAR to the ground plane with RANSAC.",
@@ -374,7 +374,7 @@ window.PROJECTS = [
 
   {
     slug: "lidar-point-motion-classification",
-    group: "academic",
+    group: "robotics",
     title: "LiDAR point motion classification",
     meta: "",
     summary: "Classifying LiDAR points as static or dynamic on a moving vehicle, using INS data and DBSCAN clustering.",
@@ -402,7 +402,7 @@ window.PROJECTS = [
 
   {
     slug: "alu-8bit",
-    group: "academic",
+    group: "engineering",
     title: "8-bit ALU design in VHDL",
     meta: "",
     summary: "An 8-bit arithmetic logic unit (ALU) designed in VHDL.",
@@ -424,7 +424,7 @@ window.PROJECTS = [
 
   {
     slug: "nerf-house-reconstruction",
-    group: "personal",
+    group: "robotics",
     title: "3D reconstruction of my house using NeRF",
     meta: "In progress",
     summary: "A 3D reconstruction of my house with a neural radiance field (NeRF), written in PyTorch and trained on photos I captured with my own camera.",
@@ -448,7 +448,7 @@ window.PROJECTS = [
 
   {
     slug: "prosthetic-hand",
-    group: "personal",
+    group: "engineering",
     title: "Prosthetic hand",
     meta: "",
     summary: "A prosthetic hand designed in SolidWorks, with spherical joints where the fingers meet the palm.",
