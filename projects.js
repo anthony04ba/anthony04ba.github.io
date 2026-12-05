@@ -183,7 +183,7 @@ window.PROJECTS = [
     ],
     cover: "images/manipulator-pick-and-place/cover.jpg",
     gallery: [
-      { src: "images/manipulator-pick-and-place/1.jpg", caption: "" },
+      { src: "images/manipulator-pick-and-place/1.jpg", caption: "Robotics Toolbox simulation: joint angles, end-effector position and the colored boxes" },
       { src: "images/manipulator-pick-and-place/2.jpg", caption: "" },
       { src: "images/manipulator-pick-and-place/3.jpg", caption: "" }
     ]
