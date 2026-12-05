@@ -337,7 +337,10 @@ window.PROJECTS = [
     stack: ["SolidWorks"],
     role: "Solo project",
     links: [],
-    videos: [],
+    videos: [
+      { id: "Ows8K7F6LXw", title: "" },
+      { id: "Oz2JSulIKVw", title: "" },
+    ],
     cover: "images/prosthetic-hand/cover.jpg",
     gallery: [
       { src: "images/prosthetic-hand/1.jpg", caption: "" },
