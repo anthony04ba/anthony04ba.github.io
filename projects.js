@@ -401,6 +401,25 @@ window.PROJECTS = [
   },
 
   {
+    slug: "alu-8bit",
+    group: "engineering",
+    title: "8-bit ALU design in VHDL",
+    meta: "Solo project",
+    summary: "An 8-bit arithmetic logic unit (ALU) designed in VHDL with Quartus.",
+    overview: [
+      "I designed an 8-bit arithmetic logic unit (ALU) in VHDL and built it in Quartus."
+    ],
+    highlights: [],
+    languages: ["VHDL"],
+    stack: ["Quartus"],
+    role: "Solo: design and implementation in VHDL",
+    links: [],
+    videos: [],
+    cover: "",
+    gallery: []
+  },
+
+  {
     slug: "nerf-house-reconstruction",
     group: "robotics",
     title: "3D reconstruction of my house using NeRF",
