@@ -398,7 +398,8 @@ window.PROJECTS = [
     role: "",
     links: [],
     videos: [
-      { id: "fkOU_3jzlJY", title: "DBSCAN clustering of the scene into about 40 objects (clustered point clouds)" }
+      { id: "fkOU_3jzlJY", title: "DBSCAN clustering of the scene into about 40 objects (clustered point clouds)" },
+      { id: "yd3i_sZc9VQ", title: "Labelled point cloud (red: dynamic, grey: static with the ground filtered out, yellow: unlabelled or new)" }
     ],
     cover: "images/lidar-point-motion-classification/cover.jpg",
     gallery: [
