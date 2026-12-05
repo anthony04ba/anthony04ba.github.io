@@ -229,12 +229,12 @@ window.PROJECTS = [
     meta: "MEN211, with Elie Kazzi and Joy Harb",
     summary: "A study of the Stirling engine with a SolidWorks assembly of a gamma-type engine and a Python analysis of its thermodynamic cycle.",
     overview: [
-      "A team project with Elie Kazzi and Joy Harb on how a Stirling engine works and how to improve its efficiency. We modeled a gamma-type engine as a SolidWorks assembly.",
-      "A Python case study computes the work, heat and thermal efficiency of the cycle, and plots its P-v and T-s diagrams."
+      "A team project on how a Stirling engine works and how to improve its efficiency. We modeled a gamma-type engine as a SolidWorks assembly.",
+      "I developed a Python script that computes everything: the work, heat and thermal efficiency of the cycle, and its P-v and T-s diagrams."
     ],
     highlights: [
       "Gamma-type engine assembly in SolidWorks",
-      "Python analysis of the cycle and its thermal efficiency",
+      "Python script computing the cycle and its thermal efficiency",
       "Ways to improve efficiency and future applications"
     ],
     languages: ["Python"],
@@ -245,10 +245,10 @@ window.PROJECTS = [
     cover: "images/stirling-engine/cover.jpg",
     gallery: [
       { src: "images/stirling-engine/2.jpg", caption: "Exploded view and bill of materials of the SolidWorks assembly" },
-      { src: "images/stirling-engine/4.jpg", caption: "P-v diagram of the Stirling cycle from the Python case study" },
-      { src: "images/stirling-engine/5.jpg", caption: "T-s diagram of the cycle, with the four stages marked" },
-      { src: "images/stirling-engine/6.jpg", caption: "Net work against the temperature difference" },
-      { src: "images/stirling-engine/7.jpg", caption: "Thermal efficiency against the temperature ratio" }
+      { src: "images/stirling-engine/4.jpg", small: true, caption: "P-v diagram of the Stirling cycle from the Python script" },
+      { src: "images/stirling-engine/5.jpg", small: true, caption: "T-s diagram of the cycle, with the four stages marked" },
+      { src: "images/stirling-engine/6.jpg", small: true, caption: "Net work against the temperature difference" },
+      { src: "images/stirling-engine/7.jpg", small: true, caption: "Thermal efficiency against the temperature ratio" }
     ]
   },
 
