@@ -49,6 +49,7 @@ window.PROJECTS = [
     videos: [
       { id: "0H3QBwxT_hM", title: "" },
       { id: "y-OodAR_TDw", title: "" },
+      { id: "iDenloC1lyQ", title: "" },
     ],
     cover: "images/scouthawk/cover.jpg",
     gallery: [
