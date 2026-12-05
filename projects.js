@@ -217,7 +217,8 @@ window.PROJECTS = [
       { src: "images/trailer-truck-flow/3.jpg", caption: "Velocity vectors around the truck (MATLAB)" },
       { src: "images/trailer-truck-flow/5.jpg", caption: "Velocity magnitude contours (Ansys Fluent, by Joy Harb)" },
       { src: "images/trailer-truck-flow/6.jpg", caption: "Pressure contours (Ansys Fluent, by Joy Harb)" },
-      { src: "images/trailer-truck-flow/7.jpg", caption: "Velocity streamlines and the wake behind the truck (Ansys Fluent, by Joy Harb)" }
+      { src: "images/trailer-truck-flow/7.jpg", caption: "Velocity streamlines and the wake behind the truck (Ansys Fluent, by Joy Harb)" },
+      { src: "images/trailer-truck-flow/8.jpg", caption: "Mesh around the truck in the flow domain (Ansys Fluent, by Joy Harb)" }
     ]
   },
 
@@ -308,6 +309,9 @@ window.PROJECTS = [
       { src: "images/tire-shredder/2.jpg", caption: "Blades mounted on a shaft" },
       { src: "images/tire-shredder/3.jpg", caption: "Frame and hopper" },
       { src: "images/tire-shredder/4.jpg", caption: "Helical gear train" },
+      { src: "images/tire-shredder/6.jpg", caption: "Blade profile with hexagonal bore" },
+      { src: "images/tire-shredder/7.jpg", caption: "Blade FEA, minimum factor of safety 15.8" },
+      { src: "images/tire-shredder/8.jpg", caption: "Torque on the shaft over one shredding cycle" },
       { src: "images/tire-shredder/5.jpg", caption: "FEA stress on the shaft" }
     ]
   },
