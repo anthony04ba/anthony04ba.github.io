@@ -247,7 +247,7 @@
     var links = (p.links || []).map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + '</a>'; }).join(', ');
     var vlist = (p.videos || []).concat(p.video ? [{ id: p.video, title: '' }] : []);
     var videos = vlist.map(function (v) {
-      return '<figure' + (v.short ? ' class="short"' : '') + '><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '" title="' + esc(v.title || p.title + ' video') + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
+      return '<figure' + (v.short ? ' class="short"' : '') + '><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.id) + '?mute=1" title="' + esc(v.title || p.title + ' video') + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
         (v.title ? '<figcaption>' + esc(v.title) + '</figcaption>' : '') + '</figure>';
     }).join('');
     var gallery = (p.gallery || []).map(function (g) {
