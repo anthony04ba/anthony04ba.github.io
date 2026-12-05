@@ -375,6 +375,8 @@ window.PROJECTS = [
     ],
     cover: "images/lidar-deskewing-calibration/cover.jpg",
     gallery: [
+      { src: "images/lidar-deskewing-calibration/3.jpg", w: 240, caption: "Raw point cloud" },
+      { src: "images/lidar-deskewing-calibration/4.jpg", w: 240, caption: "De-skewed point cloud" },
       { src: "images/lidar-deskewing-calibration/1.jpg", caption: "LiDAR scan before calibration" },
       { src: "images/lidar-deskewing-calibration/2.jpg", caption: "LiDAR scan calibrated against the ground" }
     ]

@@ -252,7 +252,7 @@
         (v.title ? '<figcaption>' + esc(v.title) + '</figcaption>' : '') + '</figure>';
     }).join('');
     var gallery = (p.gallery || []).map(function (g) {
-      return '<figure' + (g.small ? ' class="small"' : '') + '><button type="button" class="zoom" data-src="' + esc(g.src) + '" data-cap="' + esc(g.caption || '') + '"><img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title) + '" loading="lazy"></button>' +
+      return '<figure' + (g.small ? ' class="small"' : '') + (g.w ? ' style="max-width:' + (+g.w) + 'px"' : '') + '><button type="button" class="zoom" data-src="' + esc(g.src) + '" data-cap="' + esc(g.caption || '') + '"><img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title) + '" loading="lazy"></button>' +
         (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure>';
     }).join('');
     var prev = P[i - 1], next = P[i + 1];
