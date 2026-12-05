@@ -67,20 +67,22 @@ window.PROJECTS = [
     group: "academic",
     title: "MechaBoB: RC excavator robot",
     meta: "1st place, ASME EFX",
-    summary: "A fully 3D-printed remote-controlled excavator, driven over a video feed. I built the electronics.",
+    summary: "A fully custom RC excavator I designed from scratch in SolidWorks, 3D-printed and assembled at home, and drove with FlySky RC and FPV teleoperation.",
     overview: [
-      "MechaBoB is a 3D-printed remote-controlled excavator built for the ASME IAM3D (eFx) R.O.V.E.R. competition, where our team placed first. The operator drives it from a video feed with no direct view of the work area, and it has to gather sand, rocks and metals.",
-      "I worked with mechanical engineering students who designed the machine in SolidWorks. I was responsible for the circuit and all the electronics: choosing components, designing and soldering the circuit, and writing the firmware."
+      "MechaBoB is an RC excavator built for the ASME IAM3D (eFx) R.O.V.E.R. competition, where our team placed first. It digs into sand and deposits the picked objects into a bucket.",
+      "I designed the excavator from scratch in SolidWorks. It is driven by 4 brushed DC motors, with two 35 kg-rated servos for arm elevation and a timing-belt servo mechanism for bucket lift. The robot is built around an ESP32 with FlySky RC and FPV teleoperation. I 3D-printed and assembled the entire chassis and all mechanical components at home."
     ],
     highlights: [
-      "ESP32 firmware in C++ reading a FlySky RC receiver",
-      "ESP32-CAM video stream for FPV driving",
-      "Component selection, circuit design and soldering",
+      "Fully custom design in SolidWorks, from scratch",
+      "4 brushed DC motors for driving",
+      "Two 35 kg-rated servos for arm elevation, and a timing-belt servo mechanism for bucket lift",
+      "ESP32 with FlySky RC and FPV teleoperation",
+      "Entire chassis and mechanical components 3D-printed and assembled at home",
       "First place at the competition"
     ],
     languages: ["C++"],
-    stack: ["ESP32", "ESP32-CAM", "FlySky RC", "SolidWorks", "3D printing"],
-    role: "Electronics and firmware",
+    stack: ["SolidWorks", "ESP32", "ESP32-CAM", "FlySky RC", "Brushed DC motors", "Servos", "3D printing"],
+    role: "Design, electronics and fabrication",
     links: [{ label: "Award credential", url: "https://credentials.asme.org/2fa573b9-3e71-4e05-b8ed-1bad8bd9b057" }],
     videos: [],
     cover: "images/mechabob/cover.jpg",
