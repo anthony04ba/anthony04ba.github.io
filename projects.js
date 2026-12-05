@@ -283,6 +283,36 @@ window.PROJECTS = [
   },
 
   {
+    slug: "tire-shredder",
+    group: "academic",
+    title: "Design and analysis of a tire shredding machine",
+    meta: "MEN437 Mechanical Engineering Design, Fall 2025, with Elie Tanios and Eliot Fadous",
+    summary: "A dual shaft machine that shreds whole car tires, designed and analyzed in SolidWorks.",
+    overview: [
+      "A team project with Elie Tanios and Eliot Fadous: a dual shaft machine with 66 blades, geared down from an electric motor, that shreds a whole car tire into small pieces for recycling. We sized the blades, shafts, bearings, gears and fasteners against the shredding loads.",
+      "The whole design was done in SolidWorks, including the 3D model, FEA and 2D drawings. The blades have a factor of safety of 15.8 against yielding and an infinite fatigue life."
+    ],
+    highlights: [
+      "Dual shaft shredder with 66 blades, helical gears, tapered roller bearings and a steel frame",
+      "Shredding forces, shaft torque and bearing reactions calculated",
+      "Blade, shaft, gear and bolt safety factors checked, with blade and shaft FEA"
+    ],
+    languages: [],
+    stack: ["SolidWorks", "FEA"],
+    role: "",
+    links: [],
+    videos: [],
+    cover: "images/tire-shredder/cover.jpg",
+    gallery: [
+      { src: "images/tire-shredder/1.jpg", caption: "The two blade shafts" },
+      { src: "images/tire-shredder/2.jpg", caption: "Blades mounted on a shaft" },
+      { src: "images/tire-shredder/3.jpg", caption: "Frame and hopper" },
+      { src: "images/tire-shredder/4.jpg", caption: "Helical gear train" },
+      { src: "images/tire-shredder/5.jpg", caption: "FEA stress on the shaft" }
+    ]
+  },
+
+  {
     slug: "uav-follow-me",
     group: "academic",
     title: "UAV follow-me perception",
