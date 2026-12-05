@@ -190,6 +190,68 @@ window.PROJECTS = [
   },
 
   {
+    slug: "trailer-truck-flow",
+    group: "academic",
+    title: "2D flow simulation of a trailer truck",
+    meta: "MEN321 Fluid Mechanics II",
+    summary: "Potential flow simulation of air around a 2D trailer truck in MATLAB, checked against a CFD simulation in Ansys Fluent.",
+    overview: [
+      "I implemented a potential flow simulation of the air around a 2D trailer truck in MATLAB. The truck outline is traced with 494 points, each treated as a free vortex and combined with a uniform flow, and the ground is modeled with the method of images.",
+      "My friend Joy Harb ran a CFD simulation in Ansys Fluent to check the results. Both show the stagnation point at the front, the recirculation at sharp corners and the turbulent wake that add to drag."
+    ],
+    highlights: [
+      "Potential flow streamlines and velocity vectors in MATLAB",
+      "Ansys Fluent CFD check, run by Joy Harb",
+      "Fillets on sharp edges proposed to reduce recirculation and drag"
+    ],
+    languages: ["MATLAB"],
+    stack: ["MATLAB", "Potential flow theory", "SolidWorks", "Ansys Fluent", "CFD"],
+    role: "Potential flow simulation in MATLAB (CFD in Ansys by Joy Harb)",
+    links: [],
+    videos: [],
+    cover: "images/trailer-truck-flow/cover.jpg",
+    gallery: [
+      { src: "images/trailer-truck-flow/4.jpg", caption: "2D sketch of the truck in SolidWorks, 21.8 m long" },
+      { src: "images/trailer-truck-flow/1.jpg", caption: "Potential flow streamlines around the truck (MATLAB)" },
+      { src: "images/trailer-truck-flow/2.jpg", caption: "Method of images: the truck mirrored about the ground" },
+      { src: "images/trailer-truck-flow/3.jpg", caption: "Velocity vectors around the truck (MATLAB)" },
+      { src: "images/trailer-truck-flow/5.jpg", caption: "Velocity magnitude contours (Ansys Fluent, by Joy Harb)" },
+      { src: "images/trailer-truck-flow/6.jpg", caption: "Pressure contours (Ansys Fluent, by Joy Harb)" },
+      { src: "images/trailer-truck-flow/7.jpg", caption: "Velocity streamlines and the wake behind the truck (Ansys Fluent, by Joy Harb)" }
+    ]
+  },
+
+  {
+    slug: "stirling-engine",
+    group: "academic",
+    title: "Design and thermal analysis of a Stirling engine",
+    meta: "MEN211, with Elie Kazzi and Joy Harb",
+    summary: "A study of the Stirling engine with a SolidWorks assembly of a gamma-type engine and a Python analysis of its thermodynamic cycle.",
+    overview: [
+      "A team project with Elie Kazzi and Joy Harb on how a Stirling engine works and how to improve its efficiency. We modeled a gamma-type engine as a SolidWorks assembly.",
+      "A Python case study computes the work, heat and thermal efficiency of the cycle, and plots its P-v and T-s diagrams."
+    ],
+    highlights: [
+      "Gamma-type engine assembly in SolidWorks",
+      "Python analysis of the cycle and its thermal efficiency",
+      "Ways to improve efficiency and future applications"
+    ],
+    languages: ["Python"],
+    stack: ["SolidWorks", "Python", "Matplotlib", "Thermodynamic cycle analysis"],
+    role: "",
+    links: [],
+    videos: [],
+    cover: "images/stirling-engine/cover.jpg",
+    gallery: [
+      { src: "images/stirling-engine/2.jpg", caption: "Exploded view and bill of materials of the SolidWorks assembly" },
+      { src: "images/stirling-engine/4.jpg", caption: "P-v diagram of the Stirling cycle from the Python case study" },
+      { src: "images/stirling-engine/5.jpg", caption: "T-s diagram of the cycle, with the four stages marked" },
+      { src: "images/stirling-engine/6.jpg", caption: "Net work against the temperature difference" },
+      { src: "images/stirling-engine/7.jpg", caption: "Thermal efficiency against the temperature ratio" }
+    ]
+  },
+
+  {
     slug: "uav-follow-me",
     group: "academic",
     title: "UAV follow-me perception",
