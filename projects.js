@@ -251,24 +251,24 @@ window.PROJECTS = [
   },
 
   {
-    slug: "risc-processor",
+    slug: "alu-8bit",
     group: "academic",
-    title: "RISC processor in VHDL",
-    meta: "EEN424, Fall 2025",
-    summary: "A RISC processor designed in VHDL and verified with Synopsys VCS testbenches.",
+    title: "8-bit ALU design in VHDL",
+    meta: "",
+    summary: "An 8-bit arithmetic logic unit (ALU) designed in VHDL.",
     overview: [
-      "The course project for EEN424: I designed and implemented a RISC processor in VHDL and verified it with testbenches in Synopsys VCS."
+      "I designed an 8-bit ALU in VHDL."
     ],
     highlights: [],
     languages: ["VHDL"],
-    stack: ["Synopsys VCS"],
+    stack: [],
     role: "",
     links: [],
     videos: [],
-    cover: "images/risc-processor/cover.jpg",
+    cover: "images/alu-8bit/cover.jpg",
     gallery: [
-      { src: "images/risc-processor/1.jpg", caption: "" },
-      { src: "images/risc-processor/2.jpg", caption: "" }
+      { src: "images/alu-8bit/1.jpg", caption: "" },
+      { src: "images/alu-8bit/2.jpg", caption: "" }
     ]
   },
 
