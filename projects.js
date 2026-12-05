@@ -165,7 +165,7 @@ window.PROJECTS = [
     meta: "MEN540 milestone project",
     summary: "Inverse kinematics and smooth trajectories for a 5-DOF arm that sorts colored boxes.",
     overview: [
-      "I modeled a 5-DOF spherical manipulator with Denavit–Hartenberg parameters and derived its inverse kinematics in closed form, all in Python.",
+      "I modeled a 5-DOF spherical manipulator with Denavit–Hartenberg parameters and derived its inverse kinematics in closed form, all in Python using the Robotics Toolbox.",
       "Motion between poses uses quintic trajectories, and the planner steers around singularities. In simulation, the arm sorts seven colored boxes."
     ],
     highlights: [
@@ -175,7 +175,7 @@ window.PROJECTS = [
       "Simulated sorting of seven colored boxes"
     ],
     languages: ["Python"],
-    stack: ["Denavit–Hartenberg model", "Inverse kinematics", "Trajectory planning"],
+    stack: ["Robotics Toolbox for Python", "Denavit–Hartenberg model", "Inverse kinematics", "Trajectory planning"],
     role: "",
     links: [],
     videos: [],
