@@ -273,26 +273,26 @@ window.PROJECTS = [
   },
 
   {
-    slug: "nerf-from-scratch",
+    slug: "nerf-house-reconstruction",
     group: "personal",
-    title: "NeRF from scratch",
+    title: "3D reconstruction of my house using NeRF",
     meta: "In progress",
-    summary: "A neural radiance field written from scratch in PyTorch and trained on scenes I captured with my own camera.",
+    summary: "A 3D reconstruction of my house with a neural radiance field (NeRF), written in PyTorch and trained on photos I captured with my own camera.",
     overview: [
-      "A small neural radiance field (NeRF) that I'm writing from scratch in PyTorch. I'm training it on scenes I capture myself with a real camera.",
+      "A 3D reconstruction of my house using a neural radiance field (NeRF). I'm writing the NeRF from scratch in PyTorch and training it on photos of the house that I capture myself with a real camera.",
       "I'm writing all of the code myself so that I understand every step of how a NeRF turns photos into a 3D scene."
     ],
     highlights: [],
     languages: ["Python"],
-    stack: ["PyTorch", "3D reconstruction"],
+    stack: ["PyTorch", "NeRF", "3D reconstruction"],
     role: "Solo project",
     links: [],
     videos: [],
-    cover: "images/nerf-from-scratch/cover.jpg",
+    cover: "images/nerf-house-reconstruction/cover.jpg",
     gallery: [
-      { src: "images/nerf-from-scratch/1.jpg", caption: "" },
-      { src: "images/nerf-from-scratch/2.jpg", caption: "" },
-      { src: "images/nerf-from-scratch/3.jpg", caption: "" }
+      { src: "images/nerf-house-reconstruction/1.jpg", caption: "" },
+      { src: "images/nerf-house-reconstruction/2.jpg", caption: "" },
+      { src: "images/nerf-house-reconstruction/3.jpg", caption: "" }
     ]
   },
 
