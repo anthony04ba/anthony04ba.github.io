@@ -84,7 +84,10 @@ window.PROJECTS = [
     stack: ["SolidWorks", "ESP32", "ESP32-CAM", "FlySky RC", "Brushed DC motors", "Servos", "3D printing"],
     role: "Design, electronics and fabrication",
     links: [{ label: "Award credential", url: "https://credentials.asme.org/2fa573b9-3e71-4e05-b8ed-1bad8bd9b057" }],
-    videos: [],
+    videos: [
+      { id: "BjM6aclI7sY", title: "MechaBoB at competition", short: true },
+      { id: "PXEo4sAmzzA", title: "MechaBoB", short: true },
+    ],
     cover: "images/mechabob/cover.jpg",
     gallery: [
       { src: "images/mechabob/1.jpg", caption: "" },
