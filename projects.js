@@ -480,7 +480,7 @@ window.PROJECTS = [
     videos: [
       { id: "32gYOYpYXik", title: "" }
     ],
-    cover: "",
+    cover: "images/faculty-3d-mapping/cover.jpg",
     gallery: []
   },
 
