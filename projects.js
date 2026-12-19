@@ -457,6 +457,32 @@ window.PROJECTS = [
   },
 
   {
+    slug: "faculty-3d-mapping",
+    group: "robotics",
+    title: "3D faculty mapping with RTAB-Map and AprilTag loop closure",
+    meta: "Team project, TurtleBot 4",
+    summary: "A TurtleBot 4 that maps the faculty of engineering in 3D with RTAB-Map, using AprilTags placed along the route to correct drift.",
+    overview: [
+      "A team project in which a TurtleBot 4 builds a 3D map of the faculty of engineering with RTAB-Map. A second RPLIDAR A2 is mounted vertically on the robot so that the scans can be turned into a 3D point cloud of the building.",
+      "To limit drift, 8 AprilTags were placed in the faculty and their poses measured relative to a global origin (the robot's starting pose). The robot drove the route twice, once with AprilTag loop closure enabled and once without, to compare the drift.",
+      "I designed and 3D-printed the vertical mount that holds the second lidar."
+    ],
+    highlights: [
+      "RTAB-Map running on a TurtleBot 4",
+      "AprilTags as loop-closure landmarks for drift correction",
+      "Two runs of the same loop, with and without AprilTag loop closure, to compare drift",
+      "Custom 3D-printed vertical mount for an RPLIDAR A2, used to build a 3D point cloud map of the faculty"
+    ],
+    languages: [],
+    stack: ["ROS 2", "RTAB-Map", "TurtleBot 4", "RPLIDAR A2", "AprilTags"],
+    role: "Deployed RTAB-Map on the TurtleBot 4, and designed and 3D-printed the lidar mount",
+    links: [],
+    videos: [],
+    cover: "",
+    gallery: []
+  },
+
+  {
     slug: "prosthetic-hand",
     group: "engineering",
     title: "Prosthetic hand",
