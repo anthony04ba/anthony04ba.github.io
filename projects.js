@@ -477,7 +477,9 @@ window.PROJECTS = [
     stack: ["ROS 2", "RTAB-Map", "TurtleBot 4", "RPLIDAR A2", "AprilTags"],
     role: "Deployed RTAB-Map on the TurtleBot 4, and designed and 3D-printed the lidar mount",
     links: [],
-    videos: [],
+    videos: [
+      { id: "32gYOYpYXik", title: "" }
+    ],
     cover: "",
     gallery: []
   },
