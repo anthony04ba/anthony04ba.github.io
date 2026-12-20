@@ -169,12 +169,12 @@ window.PROJECTS = [
     summary: "Inverse kinematics and smooth trajectories for a 5-DOF arm that sorts colored boxes.",
     overview: [
       "I modeled a 5-DOF spherical manipulator with Denavit–Hartenberg parameters and derived its inverse kinematics in closed form, all in Python using the Robotics Toolbox.",
-      "Motion between poses uses quintic trajectories, and the planner steers around singularities. In simulation, the arm sorts seven colored boxes."
+      "Motion between poses uses quintic trajectories. The last link is kept pointing downward, and the planner steers clear of singularities: a check on the computed joint angles detects when one lands on a singular configuration and shifts it slightly away. In simulation, the arm sorts seven colored boxes."
     ],
     highlights: [
       "DH-based model of a 5-DOF spherical manipulator",
       "Closed-form inverse kinematics",
-      "Quintic trajectories with singularity avoidance",
+      "Quintic trajectories with singularity avoidance, with the last link kept pointing downward",
       "Simulated sorting of seven colored boxes"
     ],
     languages: ["Python"],
