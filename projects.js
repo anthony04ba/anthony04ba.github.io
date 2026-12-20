@@ -261,12 +261,11 @@ window.PROJECTS = [
     summary: "Transient 2D heat transfer in an inverted U-shaped steel channel, solved in MATLAB and checked against an Ansys FEA simulation.",
     overview: [
       "I implemented a transient 2D heat transfer analysis of an inverted U-shaped AISI 304 stainless steel channel in MATLAB, when the exhaust gas inside suddenly rises from 20 \u00b0C to 180 \u00b0C. I solved it with an explicit finite difference method and an implicit one, using Gauss-Seidel iteration and matrix inversion.",
-      "My friend Joy Harb ran an Ansys FEA simulation as the reference. The explicit and Gauss-Seidel results matched it closely, with heat concentrating at the inner corners, so the report recommends fins there. The matrix inversion result diverged at this node count."
+      "My friend Joy Harb ran an Ansys FEA simulation as the reference. The explicit and Gauss-Seidel results matched it closely, with heat concentrating at the inner corners. The matrix inversion result diverged at this node count."
     ],
     highlights: [
       "Explicit and implicit finite difference methods in MATLAB, using the channel's symmetry",
-      "Ansys FEA reference run by Joy Harb",
-      "Fins recommended at the inner corners"
+      "Ansys FEA reference run by Joy Harb"
     ],
     languages: ["MATLAB"],
     stack: ["MATLAB", "Finite difference method", "Ansys", "Finite element analysis"],
