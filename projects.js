@@ -289,7 +289,7 @@ window.PROJECTS = [
     meta: "MEN437 Mechanical Engineering Design, Fall 2025, with Elie Tanios and Eliot Fadous",
     summary: "A dual shaft machine that shreds whole car tires, designed and analyzed in SolidWorks.",
     overview: [
-      "A team project with Elie Tanios and Eliot Fadous: a dual shaft machine with 66 blades, geared down from an electric motor, that shreds a whole car tire into small pieces for recycling. We sized the blades, shafts, bearings, gears and fasteners against the shredding loads.",
+      "A team project: a dual shaft machine with 66 blades, geared down from an electric motor, that shreds a whole car tire into small pieces for recycling. We sized the blades, shafts, bearings, gears and fasteners against the shredding loads.",
       "The whole design was done in SolidWorks, including the 3D model, FEA and 2D drawings. The blades have a factor of safety of 15.8 against yielding and an infinite fatigue life."
     ],
     highlights: [
