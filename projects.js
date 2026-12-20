@@ -328,15 +328,18 @@ window.PROJECTS = [
     summary: "Tracking a person from a drone camera and estimating how far away they are.",
     overview: [
       "The perception side of a drone that follows a person. I benchmarked several YOLO backbones paired with ByteTrack and BoT-SORT trackers to see which combination follows a person most reliably, under the constraints of deployment on an edge device.",
-      "For each tracked person I estimated depth from eroded segmentation masks, then recovered their pose relative to the camera."
+      "For each tracked person, I eroded the YOLO segmentation masks further and sampled points inside them for depth. Depth came from Isaac Sim for the simulated dataset and from a depth camera for the RGBD people dataset. I used that depth to estimate the person's position relative to the camera.",
+      "The position is smoothed in two stages: first by the mask extrapolation given by the EKF inside ByteTrack, then by a Hampel filter as post-processing. Estimates were checked against the ground-truth position in Isaac Sim, with an absolute trajectory error (ATE) of around 23 cm."
     ],
     highlights: [
       "YOLO backbones benchmarked with ByteTrack and BoT-SORT, under edge-device deployment constraints",
-      "Per-person depth from eroded segmentation masks",
-      "Pose recovered relative to the camera"
+      "Per-person depth sampled from eroded segmentation masks (Isaac Sim depth, and a depth camera for the RGBD people dataset)",
+      "Person position estimated relative to the camera",
+      "EKF (ByteTrack) and Hampel-filter smoothing",
+      "ATE of around 23 cm against Isaac Sim ground truth"
     ],
     languages: [],
-    stack: ["YOLO", "ByteTrack", "BoT-SORT"],
+    stack: ["YOLO", "ByteTrack", "BoT-SORT", "Isaac Sim"],
     role: "",
     links: [],
     videos: [
