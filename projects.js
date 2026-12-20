@@ -47,7 +47,6 @@ window.PROJECTS = [
     role: "",
     links: [],
     videos: [
-      { id: "0H3QBwxT_hM", title: "" },
       { id: "y-OodAR_TDw", title: "" },
       { id: "iDenloC1lyQ", title: "", short: true },
       { id: "7KssyTjtBko", title: "" },
