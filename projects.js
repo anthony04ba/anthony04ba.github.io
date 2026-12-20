@@ -304,14 +304,6 @@ window.PROJECTS = [
     videos: [],
     cover: "images/tire-shredder/cover.jpg",
     gallery: [
-      { src: "images/tire-shredder/1.jpg", caption: "The two blade shafts" },
-      { src: "images/tire-shredder/2.jpg", caption: "Blades mounted on a shaft" },
-      { src: "images/tire-shredder/3.jpg", caption: "Frame and hopper" },
-      { src: "images/tire-shredder/4.jpg", caption: "Helical gear train" },
-      { src: "images/tire-shredder/6.jpg", caption: "Blade profile with hexagonal bore" },
-      { src: "images/tire-shredder/7.jpg", caption: "Blade FEA, minimum factor of safety 15.8" },
-      { src: "images/tire-shredder/8.jpg", caption: "Torque on the shaft over one shredding cycle" },
-      { src: "images/tire-shredder/5.jpg", caption: "FEA stress on the shaft" }
     ]
   },
 
