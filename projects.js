@@ -227,7 +227,7 @@ window.PROJECTS = [
     slug: "stirling-engine",
     group: "engineering",
     title: "Design and thermal analysis of a Stirling engine",
-    meta: "MEN211",
+    meta: "MEN211, with Elie Kazzi and Joy Harb",
     summary: "A study of the Stirling engine with a SolidWorks assembly of a gamma-type engine and a Python analysis of its thermodynamic cycle.",
     overview: [
       "A team project on how a Stirling engine works and how to improve its efficiency. We modeled a gamma-type engine as a SolidWorks assembly.",
