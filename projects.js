@@ -134,9 +134,9 @@ window.PROJECTS = [
     group: "robotics",
     title: "LiDAR maze-solving robot",
     meta: "MEN401 final project",
-    summary: "A TurtleBot3 that maps a Gazebo maze and solves it with its own A* planner.",
+    summary: "A TurtleBot3 Burger that maps a Gazebo maze and solves it with its own A* planner.",
     overview: [
-      "A TurtleBot3 in a custom Gazebo maze. The robot first maps the maze with ROS 2 SLAM Toolbox, then plans a route through it and follows that route.",
+      "A TurtleBot3 Burger in a custom Gazebo maze. The robot first maps the maze with ROS 2 SLAM Toolbox, then plans a route through it and follows that route.",
       "The planner is a custom A* node I wrote, and the robot follows the path with a proportional controller. I tuned the Nav2 costmaps so the robot keeps a safe distance from walls."
     ],
     highlights: [
@@ -146,7 +146,7 @@ window.PROJECTS = [
       "Proportional path-tracking controller"
     ],
     languages: [],
-    stack: ["ROS 2", "Nav2", "SLAM Toolbox", "Gazebo", "TurtleBot3"],
+    stack: ["ROS 2", "Nav2", "SLAM Toolbox", "Gazebo", "TurtleBot3 Burger"],
     role: "",
     links: [],
     videos: [
