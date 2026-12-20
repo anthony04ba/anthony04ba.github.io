@@ -204,7 +204,7 @@ window.PROJECTS = [
     ],
     highlights: [
       "Potential flow streamlines and velocity vectors in MATLAB",
-      "Ansys Fluent CFD check, run by Joy Harb",
+      "Ansys Fluent CFD check",
       "Fillets on sharp edges proposed to reduce recirculation and drag"
     ],
     languages: ["MATLAB"],
@@ -219,10 +219,10 @@ window.PROJECTS = [
       { src: "images/trailer-truck-flow/1.jpg", caption: "Potential flow streamlines around the truck (MATLAB)" },
       { src: "images/trailer-truck-flow/2.jpg", caption: "Method of images: the truck mirrored about the ground" },
       { src: "images/trailer-truck-flow/3.jpg", caption: "Velocity vectors around the truck (MATLAB)" },
-      { src: "images/trailer-truck-flow/5.jpg", caption: "Velocity magnitude contours (Ansys Fluent, by Joy Harb)" },
-      { src: "images/trailer-truck-flow/6.jpg", caption: "Pressure contours (Ansys Fluent, by Joy Harb)" },
-      { src: "images/trailer-truck-flow/7.jpg", caption: "Velocity streamlines and the wake behind the truck (Ansys Fluent, by Joy Harb)" },
-      { src: "images/trailer-truck-flow/8.jpg", caption: "Mesh around the truck in the flow domain (Ansys Fluent, by Joy Harb)" }
+      { src: "images/trailer-truck-flow/5.jpg", caption: "Velocity magnitude contours (Ansys Fluent)" },
+      { src: "images/trailer-truck-flow/6.jpg", caption: "Pressure contours (Ansys Fluent)" },
+      { src: "images/trailer-truck-flow/7.jpg", caption: "Velocity streamlines and the wake behind the truck (Ansys Fluent)" },
+      { src: "images/trailer-truck-flow/8.jpg", caption: "Mesh around the truck in the flow domain (Ansys Fluent)" }
     ]
   },
 
