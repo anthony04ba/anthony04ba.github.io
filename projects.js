@@ -473,7 +473,7 @@ window.PROJECTS = [
     overview: [
       "The final project of the MEN581 Robot Perception course: mapping the engineering faculty with a TurtleBot 4 and AprilTags. We used RTAB-Map, and a second RPLIDAR A2 mounted vertically on the robot lets the scans be turned into a 3D point cloud of the building.",
       "Eight AprilTags were placed across the faculty, with their poses measured relative to the robot's starting pose. The robot drove the route twice, once with AprilTag loop closure and once without, to compare the drift. In the demo video, the 2D map built without AprilTag correction shows a small drift.",
-      "I designed and 3D-printed the vertical mount that holds the second lidar."
+      "Designed and 3D-printed the vertical mount that holds the second lidar."
     ],
     highlights: [
       "RTAB-Map running on a laptop connected to the TurtleBot 4",
