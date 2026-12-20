@@ -484,7 +484,7 @@ window.PROJECTS = [
     ],
     languages: [],
     stack: ["ROS 2", "RTAB-Map", "TurtleBot 4", "RPLIDAR A2", "AprilTags"],
-    role: "Ran RTAB-Map on a laptop connected to the TurtleBot 4, and designed and 3D-printed the lidar mount",
+    role: "",
     links: [],
     videos: [
       { id: "32gYOYpYXik", title: "Mapping the Engineering Faculty Using TurtleBot 4 and AprilTags (MEN581 Robot Perception final project)" }
