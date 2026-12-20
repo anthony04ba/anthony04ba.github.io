@@ -33,13 +33,15 @@ window.PROJECTS = [
     summary: "A drone that spots wildfires early and works out where the fire is on the map.",
     overview: [
       "ScoutHawk is an autonomous UAV built to catch wildfires early. A Jetson Orin Nano on board runs YOLO segmentation models that find fire and smoke in the live camera feed, and a PX4 flight controller flies the aircraft.",
-      "The drone carries an RGB camera and a FLIR Lepton thermal camera. I calibrated each camera, then calibrated them against each other, so a fire found in the RGB image can be checked against the thermal image.",
-      "Once a fire is detected in 2D, its position on the ground is worked out from the drone's GPS and a digital elevation model (DEM)."
+      "The drone carries an RGB camera and a FLIR Lepton thermal camera. I did a geometric calibration of each camera and a stereo calibration of the two together, so a fire found in the RGB image can be checked against the thermal image.",
+      "Once a fire is detected in 2D, its position on the ground is worked out from the drone's GPS, the gimbal angle and a digital elevation model (DEM).",
+      "The airframe follows the Holybro X500 V2 design, optimized for strength and to be 3D printable."
     ],
     highlights: [
       "Separate YOLO models trained for fire and for smoke",
-      "RGB–thermal calibration: intrinsics for each camera, then stereo extrinsics",
-      "Fire geolocation from 2D detections, GPS and a DEM",
+      "Geometric calibration of both cameras, plus RGB–thermal stereo calibration",
+      "Fire geolocation from 2D detections, GPS, gimbal angle and a DEM",
+      "Holybro X500 V2 frame, optimized for strength and 3D printing",
       "Jetson connected to the flight controller over UART, with a live view from a laptop over Wi-Fi"
     ],
     languages: [],
