@@ -278,8 +278,7 @@ window.PROJECTS = [
       { src: "images/u-beam-heat-transfer/3.jpg", caption: "Temperature field with the explicit method (MATLAB)" },
       { src: "images/u-beam-heat-transfer/4.jpg", caption: "Temperature field with the implicit method, Gauss-Seidel (MATLAB)" },
       { src: "images/u-beam-heat-transfer/5.jpg", caption: "Matrix inversion result, which diverged at this node count (MATLAB)" },
-      { src: "images/u-beam-heat-transfer/6.jpg", caption: "Temperature profile (Ansys)" },
-      { src: "images/u-beam-heat-transfer/7.jpg", caption: "Heat flux profile (Ansys)" }
+      { src: "images/u-beam-heat-transfer/6.jpg", caption: "Temperature profile (Ansys)" }
     ]
   },
 
