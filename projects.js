@@ -396,7 +396,7 @@ window.PROJECTS = [
     summary: "Classifying LiDAR points as static or dynamic on a moving vehicle, using INS data and DBSCAN clustering.",
     overview: [
       "I classified LiDAR point clouds into static and dynamic points on a moving vehicle dataset, using PCD scans and INS data, with a DBSCAN clustering step.",
-      "Points that enter the scene for the first time start out unclassified (yellow), until there is enough evidence to decide whether they are static or dynamic. The scene is first clustered into around 40 clusters. These clusters are then matched between frames using the Wasserstein distance, which combines the distance between centroids with the covariance of each cluster, and the matching is solved with the Hungarian algorithm. Finally, an adaptive threshold that depends on how spread out each cluster is decides whether it is static or dynamic. An instructor guided this work."
+      "Points that enter the scene for the first time start out unclassified (yellow), until there is enough evidence to decide whether they are static or dynamic. The scene is first clustered into around 40 clusters. These clusters are then matched between frames using the Wasserstein distance, which combines the distance between centroids with the covariance of each cluster, and the matching is solved with the Hungarian algorithm. Finally, an adaptive threshold that depends on how spread out each cluster is decides whether it is static or dynamic."
     ],
     highlights: [
       "Static and dynamic point classification from PCD files and INS data",
