@@ -227,7 +227,7 @@ window.PROJECTS = [
     slug: "stirling-engine",
     group: "engineering",
     title: "Design and thermal analysis of a Stirling engine",
-    meta: "MEN211, with Elie Kazzi and Joy Harb",
+    meta: "MEN211, with Elie Kazzi",
     summary: "A study of the Stirling engine with a SolidWorks assembly of a gamma-type engine and a Python analysis of its thermodynamic cycle.",
     overview: [
       "A team project on how a Stirling engine works and how to improve its efficiency. We modeled a gamma-type engine as a SolidWorks assembly.",
@@ -265,7 +265,7 @@ window.PROJECTS = [
     ],
     highlights: [
       "Explicit and implicit finite difference methods in MATLAB, using the channel's symmetry",
-      "Ansys FEA reference run by Joy Harb"
+      "Ansys FEA reference"
     ],
     languages: ["MATLAB"],
     stack: ["MATLAB", "Finite difference method", "Ansys", "Finite element analysis"],
@@ -278,8 +278,8 @@ window.PROJECTS = [
       { src: "images/u-beam-heat-transfer/3.jpg", caption: "Temperature field with the explicit method (MATLAB)" },
       { src: "images/u-beam-heat-transfer/4.jpg", caption: "Temperature field with the implicit method, Gauss-Seidel (MATLAB)" },
       { src: "images/u-beam-heat-transfer/5.jpg", caption: "Matrix inversion result, which diverged at this node count (MATLAB)" },
-      { src: "images/u-beam-heat-transfer/6.jpg", caption: "Temperature profile (Ansys, by Joy Harb)" },
-      { src: "images/u-beam-heat-transfer/7.jpg", caption: "Heat flux profile (Ansys, by Joy Harb)" }
+      { src: "images/u-beam-heat-transfer/6.jpg", caption: "Temperature profile (Ansys)" },
+      { src: "images/u-beam-heat-transfer/7.jpg", caption: "Heat flux profile (Ansys)" }
     ]
   },
 
