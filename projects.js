@@ -136,7 +136,7 @@ window.PROJECTS = [
     meta: "MEN401 final project",
     summary: "A TurtleBot3 Burger that maps a Gazebo maze and solves it with its own A* planner.",
     overview: [
-      "A TurtleBot3 Burger in a custom Gazebo maze. The robot first maps the maze with ROS 2 SLAM Toolbox, then plans a route through it and follows that route.",
+      "A TurtleBot3 Burger in a custom Gazebo maze. The robot maps the maze with ROS 2 SLAM Toolbox while it plans a route through it and follows that route, so mapping and planning run at the same time.",
       "The planner is a custom A* node I wrote, and the robot follows the path with a proportional controller. I tuned the Nav2 costmaps so the robot keeps a safe distance from walls."
     ],
     highlights: [
