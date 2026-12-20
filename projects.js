@@ -289,13 +289,13 @@ window.PROJECTS = [
     meta: "MEN437 Mechanical Engineering Design, Fall 2025, with Elie Tanios and Eliot Fadous",
     summary: "A dual shaft machine that shreds whole car tires, designed and analyzed in SolidWorks.",
     overview: [
-      "A team project: a dual shaft machine with 66 blades, geared down from an electric motor, that shreds a whole car tire into small pieces for recycling. We sized the blades, shafts, bearings, gears and fasteners against the shredding loads.",
+      "A team project: a dual shaft machine with 66 blades, geared down from an electric motor, that shreds a whole car tire into small pieces for recycling. We sized the blades, shafts and bearings against the shredding loads, sized and chose the gears and fasteners from manufacturers, and did the stress analysis on all the parts.",
       "The whole design was done in SolidWorks, including the 3D model, FEA and 2D drawings. The blades have a factor of safety of 15.8 against yielding and an infinite fatigue life."
     ],
     highlights: [
       "Dual shaft shredder with 66 blades, helical gears, tapered roller bearings and a steel frame",
       "Shredding forces, shaft torque and bearing reactions calculated",
-      "Blade, shaft, gear and bolt safety factors checked, with blade and shaft FEA"
+      "Stress analysis on all the parts, with safety factors checked for blades, shafts, gears and bolts"
     ],
     languages: [],
     stack: ["SolidWorks", "FEA"],
