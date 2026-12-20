@@ -215,13 +215,10 @@ window.PROJECTS = [
     cover: "images/trailer-truck-flow/cover.jpg",
     coverPos: "50% 100%",
     gallery: [
-      { src: "images/trailer-truck-flow/4.jpg", caption: "2D sketch of the truck in SolidWorks, 21.8 m long" },
       { src: "images/trailer-truck-flow/1.jpg", caption: "Potential flow streamlines around the truck (MATLAB)" },
-      { src: "images/trailer-truck-flow/2.jpg", caption: "Method of images: the truck mirrored about the ground" },
       { src: "images/trailer-truck-flow/3.jpg", caption: "Velocity vectors around the truck (MATLAB)" },
       { src: "images/trailer-truck-flow/5.jpg", caption: "Velocity magnitude contours (Ansys Fluent)" },
       { src: "images/trailer-truck-flow/6.jpg", caption: "Pressure contours (Ansys Fluent)" },
-      { src: "images/trailer-truck-flow/7.jpg", caption: "Velocity streamlines and the wake behind the truck (Ansys Fluent)" },
       { src: "images/trailer-truck-flow/8.jpg", caption: "Mesh around the truck in the flow domain (Ansys Fluent)" }
     ]
   },
