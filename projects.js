@@ -468,7 +468,7 @@ window.PROJECTS = [
       "I designed and 3D-printed the vertical mount that holds the second lidar."
     ],
     highlights: [
-      "RTAB-Map running on a TurtleBot 4",
+      "RTAB-Map running on a laptop connected to the TurtleBot 4",
       "Eight AprilTags with poses measured relative to the robot's starting pose",
       "AprilTag loop closure for drift correction, compared against a run without it",
       "Final 3D point cloud reconstruction of the faculty",
@@ -476,7 +476,7 @@ window.PROJECTS = [
     ],
     languages: [],
     stack: ["ROS 2", "RTAB-Map", "TurtleBot 4", "RPLIDAR A2", "AprilTags"],
-    role: "Deployed RTAB-Map on the TurtleBot 4, and designed and 3D-printed the lidar mount",
+    role: "Ran RTAB-Map on a laptop connected to the TurtleBot 4, and designed and 3D-printed the lidar mount",
     links: [],
     videos: [
       { id: "32gYOYpYXik", title: "Mapping the Engineering Faculty Using TurtleBot 4 and AprilTags (MEN581 Robot Perception final project)" }
